@@ -184,6 +184,28 @@
   .hero-video .yt{width:var(--col);aspect-ratio:16/9;margin:0 auto;background:#000;}
   .hero-video .yt iframe{width:100%;height:100%;border:0;display:block;}
   .opp .challenge-sub{color:rgba(255,255,255,.72) !important;margin-top:16px;}
+  /* featured interaction + others (draft 2026-11-27) */
+  .featured h2{margin-bottom:14px !important;}
+  .fx-lead{max-width:760px;}
+  .fx-intro{margin-top:16px;max-width:760px;line-height:1.65;}
+  .fx-block{margin-top:40px;}
+  .fx-block .label{display:block;margin-bottom:16px;}
+  .flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0;margin:0;}
+  .flow li{border-top:1px solid rgba(0,0,0,.14);padding-top:14px;}
+  .flow .n{display:block;font-size:10.4px;font-weight:500;letter-spacing:.14em;color:var(--muted);margin-bottom:8px;}
+  .flow b{display:block;font-size:13px;font-weight:500;letter-spacing:-0.2px;color:var(--ink);margin-bottom:6px;}
+  .flow li > span:last-child{display:block;font-size:13px;line-height:1.6;letter-spacing:-0.2px;color:var(--body);}
+  .other-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px;}
+  .other img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;}
+  .other h4{font-size:13px;font-weight:500;letter-spacing:-0.2px;color:var(--ink);margin:14px 0 6px;}
+  .other p{line-height:1.6;}
+  @media(max-width:860px){.flow{grid-template-columns:1fr 1fr;}.other-grid{grid-template-columns:1fr;}}
+  .others-label{display:block;margin-bottom:36px !important;}
+  .featured{background:#fff !important;}
+  /* other interactions: unified bg + dividers */
+  .oi{background:#EEEFF1 !important;}
+  .oi + .oi{padding-top:0 !important;}
+  .oi + .oi > .col:first-child{border-top:1px solid rgba(0,0,0,.12);padding-top:72px;}
 </style>
 </head>
 <body>
@@ -239,32 +261,45 @@
   </div>
 </section>
 
-<!-- MAIN FEATURE 1 -->
-<section class="sec">
-  <div class="col reveal">
-    <span class="label">Main Feature 1</span>
-    <h2>Ambient Presence &amp; Contextual Greetings</h2>
-    <p>A mobile robot that greets users every time it sees them quickly turns from helpful companion into ambient noise. The goal was to build connection through precise timing and restraint rather than relentless engagement.</p>
+<!-- FEATURED INTERACTION -->
+<section class="sec featured">
+  <div class="col">
+    <span class="label">Featured Interaction</span>
+    <h2>Welcoming Someone Home</h2>
+    <p class="lead fx-lead">When someone comes home, Ballie should feel glad to see them&mdash;without turning every arrival into an event.</p>
+    <p class="fx-intro">Greeting is the moment people first decide whether Ballie feels like a companion or a gadget. A robot that greets users every time it sees them quickly turns into ambient noise, so I designed the welcome around timing and restraint: recognizing who has arrived, reading whether they are ready to engage, and choosing how much to say.</p>
   </div>
   <div class="row">
     <img src="ballie_assets/f1_welcome.jpg" alt="Ballie projecting a welcome message on the floor" style="flex:0.738 1 0">
     <img src="ballie_assets/f1_greeting.jpg" alt="An older woman greeted by Ballie in the kitchen" style="flex:1.502 1 0">
     <img src="ballie_assets/f1_hallway.jpg" alt="Ballie waiting in the hallway as a dog approaches" style="flex:1.727 1 0">
   </div>
-  <div class="col reveal">
-    <ul class="points">
-      <li><b>Proximity &amp; Gaze-Aware Triggers</b><span>Leveraged mobile proximity signals and low-power computer vision to distinguish between passive room transitions and intentional engagement, initiating greetings only when the user is receptive.</span></li>
-      <li><b>Context-Sensitive Cue Calibration</b><span>Engineered dynamic response rules where greetings adapt to external context &mdash; delivering brief, subtle auditory chimes during busy morning rushes, while offering richer multimodal summaries (weather, schedules) when users pause nearby.</span></li>
-      <li><b>Non-Intrusive Idle States</b><span>Defined calm resting postures and peripheral staging positions so Ballie maintains an approachable presence in the room without obstructing domestic traffic or demanding focal attention.</span></li>
-    </ul>
+  <div class="col">
+    <div class="fx-block">
+      <span class="label">The Interaction Flow</span>
+      <ol class="flow">
+        <li><span class="n">01</span><b>Notice</b><span>Ballie recognizes a household member arriving and checks whether they are passing through or turning toward it.</span></li>
+        <li><span class="n">02</span><b>Approach</b><span>It moves toward the entrance and stops at a comfortable distance, staying out of the walking path.</span></li>
+        <li><span class="n">03</span><b>Greet</b><span>A personalized welcome is projected on the floor with a short voice greeting; if the person pauses, Ballie offers more, such as weather or the day&rsquo;s schedule.</span></li>
+        <li><span class="n">04</span><b>Step Back</b><span>Once the moment passes, Ballie returns to a calm resting spot at the edge of the room.</span></li>
+      </ol>
+    </div>
+    <div class="fx-block">
+      <span class="label">Key Design Decisions</span>
+      <ul class="points">
+        <li><b>Greet only when the person is receptive</b><span>Proximity signals and computer vision distinguish a quick walk past from intentional engagement, so greetings start only when someone is ready for them.</span></li>
+        <li><b>Match the greeting to the moment</b><span>A brief chime during a busy morning rush; a richer multimodal greeting with weather or schedules when the person lingers nearby.</span></li>
+        <li><b>Stay present without being in the way</b><span>Calm resting postures and peripheral positions keep Ballie approachable without blocking household traffic or demanding attention.</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <!-- MAIN FEATURE 2 -->
-<section class="sec alt">
+<section class="sec alt oi">
   <div class="col reveal">
-    <span class="label">Main Feature 2</span>
-    <h2>Proactive Learning &amp; Personalization</h2>
+    <span class="label others-label">Other Interactions I Worked On</span>
+    <h2>1. Proactive Learning &amp; Personalization</h2>
     <p>Unlike conventional smart assistants that wait passively for explicit voice commands, Ballie anticipates user needs by observing behavioral rhythms and contextual patterns within the home. The design challenge was defining the threshold between helpful proactivity and intrusive interruption.</p>
   </div>
   <div class="row">
@@ -286,10 +321,9 @@
 </section>
 
 <!-- MAIN FEATURE 3 -->
-<section class="sec">
+<section class="sec oi">
   <div class="col reveal">
-    <span class="label">Main Feature 3</span>
-    <h2>Adaptive Spatial Projection System</h2>
+    <h2>2. Adaptive Spatial Projection System</h2>
     <p>Domestic environments are visually cluttered and lack standardized screens. Rather than treating projection as a static rectangular frame, I designed an adaptive spatial display system that treats everyday architectural surfaces as flexible, non-intrusive interfaces.</p>
   </div>
   <div class="row">
@@ -307,10 +341,9 @@
 </section>
 
 <!-- MAIN FEATURE 4 -->
-<section class="sec alt">
+<section class="sec alt oi">
   <div class="col reveal">
-    <span class="label">Main Feature 4</span>
-    <h2>Hands-Free Physicality: Foot-Press Interface</h2>
+    <h2>3. Hands-Free Physicality: Foot-Press Interface</h2>
     <p>In domestic environments, users frequently find themselves in hands-busy situations &mdash; such as cooking, working out, or carrying items &mdash; where reaching for a smartphone or operating physical touchscreens introduces unnecessary cognitive and physical friction. To bridge this gap, I designed the foot-press virtual interface, transforming everyday floors into dynamic touchpoints using Ballie&rsquo;s triple-laser projector and spatial sensors.</p>
   </div>
   <div class="row">
