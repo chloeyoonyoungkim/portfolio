@@ -142,6 +142,10 @@
   .hero-info{background:#F8F2D8 !important;}
   .top-hero img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);}
   @media(max-width:860px){.top-hero img{-webkit-mask-image:none;mask-image:none;}}
+  /* images inside grid (2026-11-27) */
+  .row,.row.left,.row.in-col{width:var(--col) !important;margin-left:auto !important;margin-right:auto !important;height:auto !important;align-items:flex-start;}
+  .row img{width:0;height:auto !important;object-fit:contain;}
+  .row.second{margin-top:-30px !important;}
 </style>
 </head>
 <body>
@@ -196,9 +200,9 @@
     <p>A mobile robot that greets users every time it sees them quickly turns from helpful companion into ambient noise. The goal was to build connection through precise timing and restraint rather than relentless engagement.</p>
   </div>
   <div class="row">
-    <img src="ballie_assets/f1_welcome.jpg" alt="Ballie projecting a welcome message on the floor" style="flex:0.74 1 0">
-    <img src="ballie_assets/f1_greeting.jpg" alt="An older woman greeted by Ballie in the kitchen" style="flex:1.5 1 0">
-    <img src="ballie_assets/f1_hallway.jpg" alt="Ballie waiting in the hallway as a dog approaches" style="flex:1.73 1 0">
+    <img src="ballie_assets/f1_welcome.jpg" alt="Ballie projecting a welcome message on the floor" style="flex:0.738 1 0">
+    <img src="ballie_assets/f1_greeting.jpg" alt="An older woman greeted by Ballie in the kitchen" style="flex:1.502 1 0">
+    <img src="ballie_assets/f1_hallway.jpg" alt="Ballie waiting in the hallway as a dog approaches" style="flex:1.727 1 0">
   </div>
   <div class="col reveal">
     <ul class="points">
@@ -217,13 +221,13 @@
     <p>Unlike conventional smart assistants that wait passively for explicit voice commands, Ballie anticipates user needs by observing behavioral rhythms and contextual patterns within the home. The design challenge was defining the threshold between helpful proactivity and intrusive interruption.</p>
   </div>
   <div class="row">
-    <img src="ballie_assets/f2_patrol.jpg" alt="Ballie patrolling with a chat update on the phone" style="flex:1 1 0">
-    <img src="ballie_assets/f2_checkin.jpg" alt="Phone chat with Ballie checking on the dog" style="flex:1 1 0">
-    <img src="ballie_assets/f2_pet.jpg" alt="Ballie projecting a video for the dog" style="flex:1 1 0">
+    <img src="ballie_assets/f2_patrol.jpg" alt="Ballie patrolling with a chat update on the phone" style="flex:1.333 1 0">
+    <img src="ballie_assets/f2_checkin.jpg" alt="Phone chat with Ballie checking on the dog" style="flex:1.333 1 0">
+    <img src="ballie_assets/f2_pet.jpg" alt="Ballie projecting a video for the dog" style="flex:1.333 1 0">
   </div>
   <div class="row second">
-    <img src="ballie_assets/f2_feeder.jpg" alt="Ballie resting beside a pet feeder in the living room" style="flex:1.43 1 0">
-    <img src="ballie_assets/f2_workout.jpg" alt="Ballie projecting a workout guide while a woman exercises on a mat" style="flex:1.81 1 0">
+    <img src="ballie_assets/f2_feeder.jpg" alt="Ballie resting beside a pet feeder in the living room" style="flex:1.431 1 0">
+    <img src="ballie_assets/f2_workout.jpg" alt="Ballie projecting a workout guide while a woman exercises on a mat" style="flex:1.814 1 0">
   </div>
   <div class="col reveal">
     <ul class="points">
@@ -242,9 +246,9 @@
     <p>Domestic environments are visually cluttered and lack standardized screens. Rather than treating projection as a static rectangular frame, I designed an adaptive spatial display system that treats everyday architectural surfaces as flexible, non-intrusive interfaces.</p>
   </div>
   <div class="row">
-    <img src="ballie_assets/f3_wall.jpg" alt="Ballie projecting content across a living room wall" style="flex:1.13 1 0">
-    <img src="ballie_assets/f3_office.jpg" alt="Ballie as a home office mate" style="flex:1.75 1 0">
-    <img src="ballie_assets/f3_desk.jpg" alt="Ballie beside a person working at a desk" style="flex:1.06 1 0">
+    <img src="ballie_assets/f3_wall.jpg" alt="Ballie projecting content across a living room wall" style="flex:1.333 1 0">
+    <img src="ballie_assets/f3_office.jpg" alt="Ballie as a home office mate" style="flex:1.777 1 0">
+    <img src="ballie_assets/f3_desk.jpg" alt="Ballie beside a person working at a desk" style="flex:1.333 1 0">
   </div>
   <div class="col reveal">
     <ul class="points">
@@ -263,9 +267,9 @@
     <p>In domestic environments, users frequently find themselves in hands-busy situations &mdash; such as cooking, working out, or carrying items &mdash; where reaching for a smartphone or operating physical touchscreens introduces unnecessary cognitive and physical friction. To bridge this gap, I designed the foot-press virtual interface, transforming everyday floors into dynamic touchpoints using Ballie&rsquo;s triple-laser projector and spatial sensors.</p>
   </div>
   <div class="row">
-    <img src="ballie_assets/f4_snack.jpg" alt="A child interacting with Ballie on the floor" style="flex:1.78 1 0">
-    <img src="ballie_assets/f4_floor.jpg" alt="Ballie projecting light onto the floor" style="flex:1 1 0">
-    <img src="ballie_assets/f4_thankyou.jpg" alt="Ballie projecting THANK YOU onto the floor" style="flex:1.5 1 0">
+    <img src="ballie_assets/f4_snack.jpg" alt="A child interacting with Ballie on the floor" style="flex:1.777 1 0">
+    <img src="ballie_assets/f4_floor.jpg" alt="Ballie projecting light onto the floor" style="flex:1.000 1 0">
+    <img src="ballie_assets/f4_thankyou.jpg" alt="Ballie projecting THANK YOU onto the floor" style="flex:1.500 1 0">
   </div>
   <div class="col reveal">
     <ul class="points">
@@ -290,8 +294,8 @@
     </div>
   </div>
   <div class="row in-col">
-    <img src="ballie_assets/l_bedroom.jpg" alt="Ballie waiting quietly on a bedroom floor" style="flex:1.78 1 0">
-    <img src="ballie_assets/l_product.jpg" alt="Ballie product shot" style="flex:1.78 1 0">
+    <img src="ballie_assets/l_bedroom.jpg" alt="Ballie waiting quietly on a bedroom floor" style="flex:1.778 1 0">
+    <img src="ballie_assets/l_product.jpg" alt="Ballie product shot" style="flex:1.779 1 0">
   </div>
   <div class="col">
     <div class="learn reveal">
