@@ -146,6 +146,19 @@
   .row,.row.left,.row.in-col{width:var(--col) !important;margin-left:auto !important;margin-right:auto !important;height:auto !important;align-items:flex-start;}
   .row img{width:0;height:auto !important;object-fit:contain;}
   .row.second{margin-top:-30px !important;}
+  /* my contribution (2026-11-27) */
+  .contrib{margin-top:36px;padding-top:28px;border-top:1px solid rgba(0,0,0,.1);}
+  .contrib p{max-width:760px;}
+  .contrib .label{display:block;margin-bottom:10px;}
+  .contrib p{color:var(--ink);line-height:1.65;}
+  .contrib .focus-label{margin-top:28px;}
+  .points.focus li{margin-top:6px;}
+  .points.focus li:first-child{margin-top:0;}
+  .points.focus span{color:var(--ink) !important;line-height:1.65;}
+  .points.focus li::before{top:8px;}
+  .contrib{border-top:none !important;padding-top:0 !important;margin-top:32px !important;}
+  .contrib a.award-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
+  .lead-sub{margin-top:14px;max-width:760px;color:var(--body);line-height:1.65;}
 </style>
 </head>
 <body>
@@ -160,10 +173,21 @@
     <span class="label">AI Home Robot &middot; 2025</span>
     <h1>Samsung AI Companion Robot Ballie</h1>
     <div class="note">Some details of this project are confidential. This case study shares publicly available information and what I learned along the way. If you&rsquo;d like to chat about my experience, feel free to email me! &#128522;</div>
-    <div class="meta">
-      <div><span class="label">My Role</span><p>UX and Interaction Design</p></div>
-      <div><span class="label">The Team</span><p>Software and hardware engineers,<br>AI engineers, UX designers</p></div>
-      <div><span class="label">Recognition</span><p><a class="award-link" href="https://ifdesign.com/en/winner-ranking/project/ballie/699101" target="_blank" rel="noopener">iF Design Award &mdash; Gold 2025</a></p></div>
+    <div class="contrib">
+      <span class="label">My Contribution</span>
+      <p>I worked on UX and interaction design for Ballie, translating everyday use cases into concrete interactions. My goal was to build trust and foster a sense of companionship by designing across multiple modalities. My work included developing voice interaction scenarios, designing projected interfaces, and designing the robot settings experience in the mobile app.</p>
+      <span class="label focus-label">The Team</span>
+      <p>I collaborated with a cross-functional team of UX researchers, GUI designers, hardware and software engineers, gesture recognition engineers, and QA testers.</p>
+      <span class="label focus-label">Key Areas of Focus</span>
+      <ul class="points focus">
+        <li><span>Contextual greetings that respond to user recognition in everyday situations.</span></li>
+        <li><span>Multimodal interactions across voice, hand gestures, foot input, and the companion app.</span></li>
+        <li><span>Charging interactions, including how Ballie autonomously navigates to its charging station.</span></li>
+        <li><span>Adaptive projection interfaces that adjust to the physical environment and what the user is doing.</span></li>
+        <li><span>Forward-looking interaction scenarios developed for the Consumer Electronics Show (CES).</span></li>
+      </ul>
+      <span class="label focus-label">Recognition</span>
+      <p><a class="award-link" href="https://ifdesign.com/en/winner-ranking/project/ballie/699101" target="_blank" rel="noopener">iF Design Award &mdash; Gold 2025</a></p>
     </div>
   </div>
 </section>
@@ -172,7 +196,8 @@
 <section class="sec">
   <div class="col reveal">
     <span class="label">Product Features</span>
-    <p class="lead">Ballie is an autonomous mobile AI companion designed for the domestic environment. Moving seamlessly through living spaces, it choreographs smart home connectivity, conversational intelligence, and dynamic spatial projection to deliver proactive, hands-free assistance.</p>
+    <p class="lead">Ballie is an autonomous mobile AI companion designed for the domestic environment.</p>
+    <p class="lead-sub">Moving seamlessly through living spaces, it choreographs smart home connectivity, conversational intelligence, and dynamic spatial projection to deliver proactive, hands-free assistance.</p>
     <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/noe5GDNpJHc" title="Get ready for Ballie | Samsung" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
   </div>
 </section>
@@ -182,7 +207,7 @@
   <div class="bgimg" aria-hidden="true"></div>
   <div class="col reveal">
     <span class="label">Opportunities</span>
-    <p class="lead">While traditional smart assistants rely on static screens and reactive voice commands, an autonomous mobile robot requires an entirely new interaction paradigm. I focused on designing multimodal interactions and spatial projection systems that seamlessly adapt to the rhythm of domestic life.</p>
+    <p class="lead">While traditional smart assistants rely on static screens and reactive voice commands, an autonomous mobile robot requires an entirely new interaction paradigm.</p>
     <div class="cards">
       <div class="card"><h4>01. Ambient Presence &amp; Contextual Greetings</h4><p>Establishing non-intrusive awareness models that recognize user presence and routines without demanding immediate attention.</p></div>
       <div class="card"><h4>02. Proactive Learning &amp; Personalization</h4><p>Designing proactive feedback loops where the assistant anticipates routines and serves information without manual prompts.</p></div>
