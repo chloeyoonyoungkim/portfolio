@@ -231,6 +231,41 @@
   html body .showcase a:hover,html body .award-link:hover{animation:redraw .8s cubic-bezier(.23,1,.32,1);}
   @keyframes redraw{0%{background-size:100% 1px;background-position:100% 100%;}45%{background-size:0 1px;background-position:100% 100%;}45.1%{background-size:0 1px;background-position:0 100%;}100%{background-size:100% 1px;background-position:0 100%;}}
   @media (prefers-reduced-motion:reduce){.back-bar a,.title-top .label,.title-top h1,.title-top .hero-lead,.hero-video .yt{animation:none;}}
+  /* other interactions carousel (2026-11-28) */
+  .oi-sec{background:#EEEFF1 !important;}
+  .oi-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;}
+  .oi-nav{display:flex;align-items:center;gap:10px;}
+  .oi-count{font-size:12.5px;color:var(--muted);letter-spacing:.04em;margin-right:6px;}
+  .oi-count b{color:var(--ink);font-weight:500;}
+  .oi-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:#fff;color:var(--ink);font-size:15px;cursor:pointer;transition:background .2s,opacity .2s;}
+  .oi-btn:hover{background:var(--ink);color:#fff;}
+  .oi-btn:disabled{opacity:.3;pointer-events:none;}
+  .oi-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;gap:48px;outline:none;}
+  .oi-track::-webkit-scrollbar{display:none;}
+  .oi-slide{flex:0 0 100%;scroll-snap-align:start;}
+  .oi-top{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+  .oi-num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:500;margin-bottom:18px;}
+  .oi-left h3{font-size:26px;font-weight:400;letter-spacing:-1px;line-height:1.2;color:var(--fg);margin:0 0 16px;}
+  .oi-sub{color:#6b7783 !important;line-height:1.65;}
+  .oi-right{padding-top:44px;}
+  .oi-right h4{font-size:13px;font-weight:500;letter-spacing:-0.2px;color:var(--ink);margin:0 0 6px;}
+  .oi-right p{line-height:1.65;margin:0 0 20px;}
+  .oi-right p:last-child{margin-bottom:0;}
+  .oi-imgs{display:flex;gap:0;margin-top:40px;align-items:flex-start;}
+  .oi-imgs img{width:0;height:auto;display:block;}
+  .oi-dots{display:flex;justify-content:center;gap:8px;margin-top:28px;}
+  .oi-dots button{width:6px;height:6px;border-radius:50%;border:0;padding:0;background:rgba(0,0,0,.2);cursor:pointer;transition:width .3s,background .3s;}
+  .oi-dots button.on{width:20px;border-radius:3px;background:var(--ink);}
+  @media(max-width:860px){.oi-top{grid-template-columns:1fr;gap:20px;}.oi-right{padding-top:0;}.oi-imgs{flex-wrap:wrap;}.oi-imgs img{width:100% !important;flex:1 1 100% !important;}}
+  .oi-slide{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:16px;padding:40px 40px 40px;box-sizing:border-box;}
+  .oi-track{gap:24px !important;}
+  @media(max-width:860px){.oi-slide{padding:24px;}}
+  /* slide text spacing tightened (ref. design) */
+  .oi-left h3{line-height:1.15 !important;margin-bottom:12px !important;}
+  html body .oi-sub{line-height:1.4 !important;}
+  .oi-right h4{margin-bottom:4px !important;}
+  html body .oi-right p{line-height:1.4 !important;margin-bottom:14px !important;}
+  html body .oi-right p:last-child{margin-bottom:0 !important;}
 </style>
 </head>
 <body>
@@ -320,68 +355,80 @@
   </div>
 </section>
 
-<!-- MAIN FEATURE 2 -->
-<section class="sec alt oi">
-  <div class="col reveal">
-    <span class="label others-label">Other Interactions I Worked On</span>
-    <h2>1. Proactive Learning &amp; Personalization</h2>
-    <p>Unlike conventional smart assistants that wait passively for explicit voice commands, Ballie anticipates user needs by observing behavioral rhythms and contextual patterns within the home. The design challenge was defining the threshold between helpful proactivity and intrusive interruption.</p>
-  </div>
-  <div class="row">
-    <img src="ballie_assets/f2_patrol.jpg" alt="Ballie patrolling with a chat update on the phone" style="flex:1.333 1 0">
-    <img src="ballie_assets/f2_checkin.jpg" alt="Phone chat with Ballie checking on the dog" style="flex:1.333 1 0">
-    <img src="ballie_assets/f2_pet.jpg" alt="Ballie projecting a video for the dog" style="flex:1.333 1 0">
-  </div>
-  <div class="row second">
-    <img src="ballie_assets/f2_feeder.jpg" alt="Ballie resting beside a pet feeder in the living room" style="flex:1.431 1 0">
-    <img src="ballie_assets/f2_workout.jpg" alt="Ballie projecting a workout guide while a woman exercises on a mat" style="flex:1.814 1 0">
-  </div>
-  <div class="col reveal">
-    <ul class="points">
-      <li><b>Routine-Based Anticipation</b><span>Designed adaptive logic that learns repeating daily habits &mdash; such as recognizing a 7 a.m. wake-up routine to proactively surface morning news briefings or adjust environmental lighting without explicit prompting.</span></li>
-      <li><b>State-Responsive Behavior Modeling</b><span>Established interaction states tailored to specific user activities (working, exercising, or unwinding), ensuring the assistant offers timely support that matches the user&rsquo;s current cognitive load.</span></li>
-      <li><b>Zero-Prompt Information Delivery</b><span>Reduced input friction by initiating relevant content &mdash; like transitioning directly into guided workout timers or relaxing ambient media when a specific domestic routine is detected.</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- MAIN FEATURE 3 -->
-<section class="sec oi">
-  <div class="col reveal">
-    <h2>2. Adaptive Spatial Projection System</h2>
-    <p>Domestic environments are visually cluttered and lack standardized screens. Rather than treating projection as a static rectangular frame, I designed an adaptive spatial display system that treats everyday architectural surfaces as flexible, non-intrusive interfaces.</p>
-  </div>
-  <div class="row">
-    <img src="ballie_assets/f3_wall.jpg" alt="Ballie projecting content across a living room wall" style="flex:1.333 1 0">
-    <img src="ballie_assets/f3_office.jpg" alt="Ballie as a home office mate" style="flex:1.777 1 0">
-    <img src="ballie_assets/f3_desk.jpg" alt="Ballie beside a person working at a desk" style="flex:1.333 1 0">
-  </div>
-  <div class="col reveal">
-    <ul class="points">
-      <li><b>Dynamic Surface Calibration</b><span>Leveraged spatial mapping to dynamically calculate surface angles, projection distances, and ambient lighting, ensuring text and UI elements remain legible whether cast onto low floors or vertical walls.</span></li>
-      <li><b>Adaptive Visual Scale &amp; Hierarchy</b><span>Created a responsive visual design system that scales interface density based on proximity &mdash; rendering glanceable, bold iconography from across the room, and shifting to detailed interactive controls as the user approaches.</span></li>
-      <li><b>Peripheral, Non-Intrusive Presence</b><span>Designed placement guidelines to anchor visual information in peripheral sightlines rather than dead center, supporting ambient awareness without demanding focal attention or dominating the living space.</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- MAIN FEATURE 4 -->
-<section class="sec alt oi">
-  <div class="col reveal">
-    <h2>3. Hands-Free Physicality: Foot-Press Interface</h2>
-    <p>In domestic environments, users frequently find themselves in hands-busy situations &mdash; such as cooking, working out, or carrying items &mdash; where reaching for a smartphone or operating physical touchscreens introduces unnecessary cognitive and physical friction. To bridge this gap, I designed the foot-press virtual interface, transforming everyday floors into dynamic touchpoints using Ballie&rsquo;s triple-laser projector and spatial sensors.</p>
-  </div>
-  <div class="row">
-    <img src="ballie_assets/f4_snack.jpg" alt="A child interacting with Ballie on the floor" style="flex:1.777 1 0">
-    <img src="ballie_assets/f4_floor.jpg" alt="Ballie projecting light onto the floor" style="flex:1.000 1 0">
-    <img src="ballie_assets/f4_thankyou.jpg" alt="Ballie projecting THANK YOU onto the floor" style="flex:1.500 1 0">
-  </div>
-  <div class="col reveal">
-    <ul class="points">
-      <li><b>Floor-Projected Controls</b><span>Instead of requiring users to approach a screen, Ballie casts intuitive control menus and status widgets directly onto the floor within the user&rsquo;s immediate reaching zone.</span></li>
-      <li><b>Foot Gestures &amp; Tap Affirmation</b><span>Engineered intuitive physical gestures &mdash; including single-taps to trigger smart home appliances or adjust thermostats, and gentle slides to scroll through media playlists or workouts.</span></li>
-      <li><b>Contextual Safety &amp; Feedback</b><span>Defined visual feedback and boundary detection rules so users can confidently trigger commands without accidental misfires while moving naturally around the home.</span></li>
-    </ul>
+<!-- OTHER INTERACTIONS (carousel) -->
+<section class="sec oi-sec">
+  <div class="col">
+    <div class="oi-head">
+      <span class="label">Other Interactions I Worked On</span>
+      <div class="oi-nav">
+        <span class="oi-count"><b>1</b> / 3</span>
+        <button class="oi-btn prev" type="button" aria-label="Previous">&larr;</button>
+        <button class="oi-btn next" type="button" aria-label="Next">&rarr;</button>
+      </div>
+    </div>
+    <div class="oi-track" tabindex="0" aria-roledescription="carousel">
+      <article class="oi-slide" aria-roledescription="slide" aria-label="1 of 3">
+        <div class="oi-top">
+          <div class="oi-left">
+            <span class="oi-num">1</span>
+            <h3>Proactive Learning &amp; Personalization at Home</h3>
+            <p class="oi-sub">Ballie anticipates user needs by observing behavioral rhythms and contextual patterns within the home. The design challenge was defining the threshold between helpful proactivity and intrusive interruption.</p>
+          </div>
+          <div class="oi-right">
+            <h4>Learning the Home&rsquo;s Routines</h4>
+            <p>As Ballie moves around the home, it learns household routines and uses that context to decide when to check in. In this example, Ballie checks on Copper while Amy is away and sends her a photo.</p>
+            <h4>Two-Way Interaction via Mobile</h4>
+            <p>Amy can see what&rsquo;s happening at home and reply in the same chat. When she asks Ballie to give Copper a treat and play his favorite video, Ballie uses the connected feeder and projects the video onto the floor.</p>
+          </div>
+        </div>
+        <div class="oi-imgs">
+          <img src="ballie_assets/f2_patrol.jpg" alt="Ballie patrolling with a chat update on the phone" style="flex:1.333 1 0">
+          <img src="ballie_assets/f2_checkin.jpg" alt="Phone chat with Ballie checking on the dog" style="flex:1.333 1 0">
+          <img src="ballie_assets/f2_pet.jpg" alt="Ballie projecting a video for the dog" style="flex:1.333 1 0">
+        </div>
+      </article>
+      <article class="oi-slide" aria-roledescription="slide" aria-label="2 of 3">
+        <div class="oi-top">
+          <div class="oi-left">
+            <span class="oi-num">2</span>
+            <h3>Adaptive Spatial Projection System</h3>
+            <p class="oi-sub">Domestic environments are visually cluttered and lack standardized screens. Ballie&rsquo;s adaptive spatial display system treats everyday surfaces as flexible interfaces.</p>
+          </div>
+          <div class="oi-right">
+            <h4>Dynamic Surface Calibration</h4>
+            <p>Leveraged spatial mapping to dynamically calculate surface angles, projection distances, and ambient lighting, ensuring text and UI elements remain legible whether cast onto low floors or vertical walls.</p>
+            <h4>Adaptive Visual Scale &amp; Hierarchy</h4>
+            <p>Created a responsive visual design system that scales interface density based on proximity &mdash; rendering glanceable, bold iconography from across the room, and shifting to detailed interactive controls as the user approaches.</p>
+          </div>
+        </div>
+        <div class="oi-imgs">
+          <img src="ballie_assets/f3_wall.jpg" alt="Ballie projecting content across a living room wall" style="flex:1.333 1 0">
+          <img src="ballie_assets/f2_workout.jpg" alt="Ballie projecting a workout guide while a woman exercises on a mat" style="flex:1.814 1 0">
+          <img src="ballie_assets/f3_desk.jpg" alt="Ballie beside a person working at a desk" style="flex:1.333 1 0">
+        </div>
+      </article>
+      <article class="oi-slide" aria-roledescription="slide" aria-label="3 of 3">
+        <div class="oi-top">
+          <div class="oi-left">
+            <span class="oi-num">3</span>
+            <h3>Hands-Free Physicality: Foot-Press Interface</h3>
+            <p class="oi-sub">In hands-busy situations&mdash;such as cooking, working out, or carrying items&mdash;the foot-press virtual interface transforms everyday floors into dynamic touchpoints using Ballie&rsquo;s triple-laser projector and spatial sensors.</p>
+          </div>
+          <div class="oi-right">
+            <h4>Floor-Projected Controls</h4>
+            <p>Instead of requiring users to approach a screen, Ballie casts intuitive control menus and status widgets directly onto the floor within the user&rsquo;s immediate reaching zone.</p>
+            <h4>Foot Gestures &amp; Tap Affirmation</h4>
+            <p>Engineered intuitive physical gestures &mdash; including single-taps to trigger smart home appliances or adjust thermostats, and gentle slides to scroll through media playlists or workouts.</p>
+          </div>
+        </div>
+        <div class="oi-imgs">
+          <img src="ballie_assets/f4_snack.jpg" alt="A child interacting with Ballie on the floor" style="flex:1.777 1 0">
+          <img src="ballie_assets/f4_floor.jpg" alt="Ballie projecting light onto the floor" style="flex:1.000 1 0">
+          <img src="ballie_assets/f4_thankyou.jpg" alt="Ballie projecting THANK YOU onto the floor" style="flex:1.500 1 0">
+        </div>
+      </article>
+    </div>
+    <div class="oi-dots"><button class="on" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div>
   </div>
 </section>
 
@@ -421,6 +468,21 @@
   if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return;}
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
   els.forEach(e=>io.observe(e));
+})();
+</script>
+<script>
+(function(){
+  const t=document.querySelector('.oi-track'); if(!t) return;
+  const slides=[...t.children], dots=[...document.querySelectorAll('.oi-dots button')], cnt=document.querySelector('.oi-count b');
+  const prev=document.querySelector('.oi-btn.prev'), next=document.querySelector('.oi-btn.next');
+  const idx=()=>Math.round(t.scrollLeft/(slides[0].offsetWidth+24));
+  const go=i=>{i=Math.max(0,Math.min(slides.length-1,i)); t.scrollTo({left:slides[i].offsetLeft-t.offsetLeft,behavior:'smooth'});};
+  const upd=()=>{const i=idx(); dots.forEach((d,k)=>d.classList.toggle('on',k===i)); cnt.textContent=i+1; prev.disabled=i===0; next.disabled=i===slides.length-1;};
+  prev.onclick=()=>go(idx()-1); next.onclick=()=>go(idx()+1);
+  dots.forEach((d,k)=>d.onclick=()=>go(k));
+  t.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1);} if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1);}});
+  upd();
 })();
 </script>
 </body>
