@@ -206,6 +206,16 @@
   .oi{background:#EEEFF1 !important;}
   .oi + .oi{padding-top:0 !important;}
   .oi + .oi > .col:first-child{border-top:1px solid rgba(0,0,0,.12);padding-top:72px;}
+  /* reflection + showcase (2026-11-27) */
+  .reflection-sec .label{display:block;margin-bottom:20px;}
+  .reflection-sec .learn{max-width:760px;}
+  .reflection-sec .learn + .learn{margin-top:44px;}
+  .reflection-sec .learn p{line-height:1.65;}
+  .showcase{list-style:none;padding:0;margin:18px 0 0;}
+  .showcase li{font-size:13px;letter-spacing:-0.2px;line-height:1.6;color:var(--muted);}
+  .showcase li + li{margin-top:8px;}
+  .showcase a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
+  .showcase-img{display:block;width:100%;height:auto;margin-top:32px;}
 </style>
 </head>
 <body>
@@ -360,60 +370,30 @@
   </div>
 </section>
 
-<!-- PERSONAL LEARNINGS -->
-<section class="sec">
+<!-- REFLECTION -->
+<section class="sec reflection-sec">
   <div class="col">
-    <span class="label">Personal Learnings &amp; Principles</span>
-    <div class="learn reveal">
-      <h2>01. Context-Adaptive Error Communication &amp; Troubleshooting</h2>
-      <p>Operating an autonomous physical robot in unstructured domestic settings inevitably introduces environmental friction &mdash; such as navigating loose cables, transitioning between rug pile heights, or encountering blocked pathways.</p>
-      <ul class="points">
-        <li><b>Graceful Degradation Over Immediate Interruption</b><span>A core principle was limiting active alerts to the absolute minimum. Rather than emitting loud alarms or demanding urgent troubleshooting for every minor obstacle, Ballie first attempts autonomous resolution (e.g., path re-routing or gentle angle adjustments).</span></li>
-        <li><b>Multi-Tiered Feedback Channels</b><span>When human intervention is truly necessary, error feedback is graduated based on user proximity: subtle ambient light indicators for peripheral awareness, transitioning to floor-projected status hints or companion mobile push alerts only if the obstacle persists.</span></li>
-      </ul>
+    <span class="label">Reflection</span>
+    <div class="learn">
+      <h2>Designing for the right amount of attention</h2>
+      <p>Working on Ballie taught me that timing is part of what a robot communicates. A brief greeting can acknowledge someone&rsquo;s arrival while letting them continue with their routine. When the robot needs help, a more explicit cue can make it clear what happened and what the person can do. I came away with a question I now bring to other interactions: How much attention does this moment deserve?</p>
     </div>
-  </div>
-  <div class="row in-col">
-    <img src="ballie_assets/l_bedroom.jpg" alt="Ballie waiting quietly on a bedroom floor" style="flex:1.778 1 0">
-    <img src="ballie_assets/l_product.jpg" alt="Ballie product shot" style="flex:1.779 1 0">
-  </div>
-  <div class="col">
-    <div class="learn reveal">
-      <h2>02. The Emergence of Companion Attachment Beyond Utility</h2>
-      <p>Moving from initial proof-of-concept prototypes to testing in real living environments revealed a profound shift in how users perceive an embodied AI entity.</p>
-      <ul class="points">
-        <li><b>From Appliance to Autonomous Companion</b><span>While initial user expectations centered on utility (smart home control, projection, home security), prolonged exposure transformed Ballie from an appliance into a pet-like presence. Subtle micro-movements, polite spatial distance, and responsive greetings created tangible emotional resonance.</span></li>
-        <li><b>Expanding Beyond General Convenience</b><span>This dynamic was particularly pronounced among solo dwellers and families requiring additional daily care. It validated that for mobile domestic robotics, seamless functional utility is merely the baseline; the true design frontier lies in choreographing respectful physical presence and emotional companionship.</span></li>
-      </ul>
+    <div class="learn">
+      <h2>From appliance to companion</h2>
+      <p>Testing in real homes showed how people&rsquo;s expectations shifted over time. Ballie started out as a smart home device, but small movements, respectful distance, and responsive greetings made it feel more like a presence in the home&mdash;especially for people living alone and families with care needs. Functional utility became the baseline; the real design work was in how Ballie shows up.</p>
     </div>
   </div>
 </section>
 
-<!-- MEDIA -->
+<!-- PUBLIC SHOWCASE -->
 <section class="sec alt media">
-  <div class="col reveal">
-    <span class="label">Ballie on Media</span>
-    <a class="media-link" href="https://ifdesign.com/en/winner-ranking/project/ballie/699101" target="_blank" rel="noopener">
-      <span class="media-src">iF Design Award &middot; 2025</span>
-      <span class="media-title">Ballie &mdash; iF Design Award Gold 2025</span>
-      <span class="media-cta">View the project &rarr;</span>
-    </a>
-    <a class="media-link" href="https://news.samsung.com/global/samsung-and-google-cloud-expand-partnership-bring-gemini-to-ballie-a-home-ai-companion-robot" target="_blank" rel="noopener">
-      <span class="media-src">Samsung Global Newsroom &middot; April 2025</span>
-      <span class="media-title">Samsung and Google Cloud Expand Partnership, Bring Gemini to Ballie, a Home AI Companion Robot by Samsung</span>
-      <span class="media-cta">Read the article &rarr;</span>
-    </a>
-    <a class="media-link" href="https://news.samsung.com/global/video-ces-2024-a-day-in-the-life-with-ballie-an-ai-companion-robot-for-the-home" target="_blank" rel="noopener">
-      <span class="media-src">Samsung Global Newsroom &middot; CES 2024</span>
-      <span class="media-title">[Video] A Day in the Life With Ballie: An AI Companion Robot for the Home</span>
-      <span class="media-cta">Watch the video &rarr;</span>
-    </a>
-    <div class="media-grid">
-      <img src="ballie_assets/m_ces.jpg" alt="Ballie unveiled on stage at Samsung&rsquo;s CES keynote">
-      <img class="article" src="ballie_assets/media_article.jpg" alt="Article: A Design That&rsquo;s Playful Yet Functional">
-      <img src="ballie_assets/m_balloon_yellow.jpg" alt="Ballie with inflated yellow Ballie lettering">
-      <img src="ballie_assets/m_balloon_white.jpg" alt="Ballie with inflated white Ballie lettering on a blue set">
-    </div>
+  <div class="col">
+    <span class="label">Public Showcase</span>
+    <ul class="showcase">
+      <li><a href="https://news.samsung.com/global/video-ces-2024-a-day-in-the-life-with-ballie-an-ai-companion-robot-for-the-home" target="_blank" rel="noopener">A Day in the Life With Ballie</a><span> &middot; Samsung Newsroom, CES 2024</span></li>
+      <li><a href="https://news.samsung.com/global/samsung-and-google-cloud-expand-partnership-bring-gemini-to-ballie-a-home-ai-companion-robot" target="_blank" rel="noopener">Samsung and Google Cloud Bring Gemini to Ballie</a><span> &middot; Samsung Newsroom, 2025</span></li>
+    </ul>
+    <img class="showcase-img" src="ballie_assets/m_ces.jpg" alt="Ballie unveiled on stage at Samsung&rsquo;s CES keynote">
   </div>
 </section>
 
