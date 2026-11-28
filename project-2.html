@@ -216,6 +216,20 @@
   .showcase li + li{margin-top:8px;}
   .showcase a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
   .showcase-img{display:block;width:100%;height:auto;margin-top:32px;}
+  /* entrance + link hover (2026-11-28) */
+  @keyframes rise{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+  .back-bar a,.title-top .label,.title-top h1,.title-top .hero-lead,.hero-video .yt{animation:rise 1s cubic-bezier(.23,1,.32,1) both;}
+  .back-bar a{animation-delay:.05s;}
+  .title-top .label{animation-delay:.12s;}
+  .title-top h1{animation-delay:.2s;}
+  .title-top .hero-lead{animation-delay:.28s;}
+  .hero-video .yt{animation-delay:.4s;}
+  .back-bar a,footer a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:3px;transition:background-size .5s cubic-bezier(.23,1,.32,1),opacity .2s;}
+  .back-bar a:hover,footer a:hover{background-size:100% 1px;}
+  html body .showcase a,html body .award-link{text-decoration:none !important;background:linear-gradient(currentColor,currentColor) 100% 100%/100% 1px no-repeat;padding-bottom:2px;}
+  html body .showcase a:hover,html body .award-link:hover{animation:redraw .8s cubic-bezier(.23,1,.32,1);}
+  @keyframes redraw{0%{background-size:100% 1px;background-position:100% 100%;}45%{background-size:0 1px;background-position:100% 100%;}45.1%{background-size:0 1px;background-position:0 100%;}100%{background-size:100% 1px;background-position:0 100%;}}
+  @media (prefers-reduced-motion:reduce){.back-bar a,.title-top .label,.title-top h1,.title-top .hero-lead,.hero-video .yt{animation:none;}}
 </style>
 </head>
 <body>

@@ -314,6 +314,18 @@
   @media(max-width:860px){.back-bar{position:relative !important;padding:18px 24px !important;}}
   .hero-visual img{width:min(100%, calc((100vh - 203px) * 2.3415)) !important;margin:0 auto !important;}
   @media(max-width:860px){.hero-visual img{width:100% !important;}}
+  /* entrance + link hover (2026-11-28) */
+  @keyframes rise{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+  .back-bar a,.hero-visual img,.hero-info .kicker,.hero-info h1,.hero-info .subtitle,.hero-info .meta-row{animation:rise 1s cubic-bezier(.23,1,.32,1) both;}
+  .back-bar a{animation-delay:0.05s;}
+  .hero-visual img{animation-delay:0.12s;}
+  .hero-info .kicker{animation-delay:0.22s;}
+  .hero-info h1{animation-delay:0.3s;}
+  .hero-info .subtitle{animation-delay:0.38s;}
+  .hero-info .meta-row{animation-delay:0.46s;}
+  html body .back-bar a,html body footer a{text-decoration:none !important;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:3px;transition:background-size .5s cubic-bezier(.23,1,.32,1),opacity .2s;}
+  html body .back-bar a:hover,html body footer a:hover{background-size:100% 1px;}
+  @media (prefers-reduced-motion:reduce){.back-bar a,.hero-visual img,.hero-info .kicker,.hero-info h1,.hero-info .subtitle,.hero-info .meta-row{animation:none;}}
 </style>
 </head>
 <body>

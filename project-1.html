@@ -471,6 +471,21 @@
   html body .scc-text p{margin:auto 0 !important;padding:14px 0;}
   html body .scc-card{padding-bottom:0 !important;}
   .scc-dots{margin-top:12px !important;}
+  /* entrance + link hover (2026-11-28) */
+  @keyframes rise{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+  .back-bar a,.vhero-image,.vhero-tag,.vhero-title,.vhero-content .confidential-note,.vhero-meta{animation:rise 1s cubic-bezier(.23,1,.32,1) both;}
+  .back-bar a{animation-delay:0.05s;}
+  .vhero-image{animation-delay:0.12s;}
+  .vhero-tag{animation-delay:0.22s;}
+  .vhero-title{animation-delay:0.3s;}
+  .vhero-content .confidential-note{animation-delay:0.38s;}
+  .vhero-meta{animation-delay:0.46s;}
+  html body .back-bar a,html body footer a{text-decoration:none !important;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:3px;transition:background-size .5s cubic-bezier(.23,1,.32,1),opacity .2s;}
+  html body .back-bar a:hover,html body footer a:hover{background-size:100% 1px;}
+  html body .meta-col a.award-link{text-decoration:none !important;background:linear-gradient(currentColor,currentColor) 100% 100%/100% 1px no-repeat;padding-bottom:2px;}
+  html body .meta-col a.award-link:hover{animation:redraw .8s cubic-bezier(.23,1,.32,1);}
+  @keyframes redraw{0%{background-size:100% 1px;background-position:100% 100%;}45%{background-size:0 1px;background-position:100% 100%;}45.1%{background-size:0 1px;background-position:0 100%;}100%{background-size:100% 1px;background-position:0 100%;}}
+  @media (prefers-reduced-motion:reduce){.back-bar a,.vhero-image,.vhero-tag,.vhero-title,.vhero-content .confidential-note,.vhero-meta{animation:none;}}
 </style>
 </head>
 <body>

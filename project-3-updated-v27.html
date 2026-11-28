@@ -324,6 +324,20 @@
   @media(max-width:860px){.back-bar{position:relative !important;padding:18px 24px !important;}}
   .hero-image{max-width:min(1110px, calc((100vh - 294px) * 1.793), calc(100% - 48px)) !important;}
   @media(max-width:860px){.hero-image{max-width:100% !important;}}
+  /* entrance + link hover (2026-11-28) */
+  @keyframes rise{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+  .back-bar a,.hero-image,.hero-tag,.hero h1,.hero-meta{animation:rise 1s cubic-bezier(.23,1,.32,1) both;}
+  .back-bar a{animation-delay:0.05s;}
+  .hero-image{animation-delay:0.12s;}
+  .hero-tag{animation-delay:0.22s;}
+  .hero h1{animation-delay:0.3s;}
+  .hero-meta{animation-delay:0.38s;}
+  html body .back-bar a,html body footer a{text-decoration:none !important;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:3px;transition:background-size .5s cubic-bezier(.23,1,.32,1),opacity .2s;}
+  html body .back-bar a:hover,html body footer a:hover{background-size:100% 1px;}
+  html body .hero-meta a.link-icon{text-decoration:none !important;background:linear-gradient(currentColor,currentColor) 100% 100%/100% 1px no-repeat;padding-bottom:2px;}
+  html body .hero-meta a.link-icon:hover{animation:redraw .8s cubic-bezier(.23,1,.32,1);}
+  @keyframes redraw{0%{background-size:100% 1px;background-position:100% 100%;}45%{background-size:0 1px;background-position:100% 100%;}45.1%{background-size:0 1px;background-position:0 100%;}100%{background-size:100% 1px;background-position:0 100%;}}
+  @media (prefers-reduced-motion:reduce){.back-bar a,.hero-image,.hero-tag,.hero h1,.hero-meta{animation:none;}}
 </style>
 </head>
 <body>
