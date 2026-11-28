@@ -490,6 +490,13 @@
   html body h1{line-height:1.15 !important;letter-spacing:-1px !important;}
   html body .challenge-q,html body .why-lead,html body .p-title{line-height:1.25 !important;letter-spacing:-1px !important;}
   html body p,html body .confidential-note,html body .vmeta-value,html body .meta-col a.award-link{line-height:1.45 !important;}
+  /* title first (2026-11-28) */
+  html body .vhero-head{padding:80px 0 40px !important;}
+  html body .vhero-head h1.vhero-title{margin:0 !important;}
+  html body .vhero-head + .vhero-image + .vhero-content{padding-top:40px !important;}
+  html body .vhero-image{max-width:min(1110px, calc((100vh - 400px) * 1.793), calc(100% - 48px)) !important;}
+  .vhero-tag{animation-delay:.12s !important;} .vhero-title{animation-delay:.2s !important;} .vhero-image{animation-delay:.3s !important;}
+  @media(max-width:860px){html body .vhero-head{padding:20px 24px 28px !important;} html body .vhero-image{max-width:calc(100% - 48px) !important;}}
 </style>
 </head>
 <body>
@@ -504,12 +511,14 @@
   <!-- HERO (ALLO layout) -->
   <div class="vhero">
     <div class="vhero-bg"></div>
+    <div class="vhero-content vhero-head">
+      <span class="vhero-tag">AI Screen Experience &middot; 2026</span>
+      <h1 class="h1 vhero-title">Samsung Vision AI: Reimagining Everyday TV Interaction</h1>
+    </div>
     <div class="vhero-image">
       <img src="visionai_assets/hero_welcome_c.jpg" alt="Samsung TV showing the Vision AI home screen with Copilot and Perplexity cards">
     </div>
     <div class="vhero-content">
-      <span class="vhero-tag">AI Screen Experience &middot; 2026</span>
-      <h1 class="h1 vhero-title">Samsung Vision AI: Reimagining Everyday TV Interaction</h1>
       <div class="confidential-note">Some details of this project are confidential. This case study shares publicly available information and what I learned along the way. If you&rsquo;d like to chat about my experience, feel free to email me! &#128522;</div>
       <div class="vhero-meta">
         <div class="meta-col"><span class="vmeta-label">My Role</span><span class="vmeta-value">UX Designer<br>&amp; Interaction Designer</span></div>
