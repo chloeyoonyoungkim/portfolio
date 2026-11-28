@@ -266,6 +266,10 @@
   .oi-right h4{margin-bottom:4px !important;}
   html body .oi-right p{line-height:1.4 !important;margin-bottom:14px !important;}
   html body .oi-right p:last-child{margin-bottom:0 !important;}
+  /* design challenge cards: dark translucent */
+  html body .opp .card{background:rgba(40,42,45,.8) !important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+  html body .opp .card h4{color:#fff !important;}
+  html body .opp .card p{color:rgba(255,255,255,.78) !important;}
 </style>
 </head>
 <body>
@@ -313,10 +317,10 @@
     <p class="lead">How should a mobile robot communicate in a shared home?</p>
     <p class="lead-sub challenge-sub">While traditional smart assistants rely on fixed screens and respond to voice commands, Ballie moves through the home, where people&rsquo;s activities and attention shift throughout the day. The design challenge was to decide when Ballie should engage and how it should use movement, sound, and projection to fit into the rhythm of daily life.</p>
     <div class="cards">
-      <div class="card"><h4>01. Ambient Presence &amp; Contextual Greetings</h4><p>Establishing non-intrusive awareness models that recognize user presence and routines without demanding immediate attention.</p></div>
-      <div class="card"><h4>02. Proactive Learning &amp; Personalization</h4><p>Designing proactive feedback loops where the assistant anticipates routines and serves information without manual prompts.</p></div>
-      <div class="card"><h4>03. Adaptive Spatial Projection System</h4><p>Transforming domestic surfaces into flexible, form-free display canvases tailored to varying distances, angles, and activities.</p></div>
-      <div class="card"><h4>04. Hands-Free Physicality: Foot-Press Interface</h4><p>Extending interaction beyond conventional touchscreens by introducing floor-projected controls for hands-busy domestic scenarios.</p></div>
+      <div class="card"><h4>Ambient Presence &amp; Contextual Greetings</h4><p>Establishing non-intrusive awareness models that recognize user presence and routines without demanding immediate attention.</p></div>
+      <div class="card"><h4>Proactive Learning &amp; Personalization</h4><p>Designing proactive feedback loops where the assistant anticipates routines and serves information without manual prompts.</p></div>
+      <div class="card"><h4>Adaptive Spatial Projection System</h4><p>Transforming domestic surfaces into flexible, form-free display canvases tailored to varying distances, angles, and activities.</p></div>
+      <div class="card"><h4>Hands-Free Physicality: Foot-Press Interface</h4><p>Extending interaction beyond conventional touchscreens by introducing floor-projected controls for hands-busy domestic scenarios.</p></div>
     </div>
   </div>
 </section>
@@ -477,11 +481,11 @@
   const prev=document.querySelector('.oi-btn.prev'), next=document.querySelector('.oi-btn.next');
   const idx=()=>Math.round(t.scrollLeft/(slides[0].offsetWidth+24));
   const go=i=>{i=Math.max(0,Math.min(slides.length-1,i)); t.scrollTo({left:slides[i].offsetLeft-t.offsetLeft,behavior:'smooth'});};
-  const upd=()=>{const i=idx(); dots.forEach((d,k)=>d.classList.toggle('on',k===i)); cnt.textContent=i+1; prev.disabled=i===0; next.disabled=i===slides.length-1;};
-  prev.onclick=()=>go(idx()-1); next.onclick=()=>go(idx()+1);
+  const upd=()=>{const i=idx(); dots.forEach((d,k)=>d.classList.toggle('on',k===i)); cnt.textContent=i+1;};
+  const n=slides.length; prev.onclick=()=>go((idx()-1+n)%n); next.onclick=()=>go((idx()+1)%n);
   dots.forEach((d,k)=>d.onclick=()=>go(k));
   t.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
-  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1);} if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1);}});
+  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go((idx()+1)%n);} if(e.key==='ArrowLeft'){e.preventDefault();go((idx()-1+n)%n);}});
   upd();
 })();
 </script>
