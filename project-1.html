@@ -498,6 +498,88 @@
   .vhero-tag{animation-delay:.12s !important;} .vhero-title{animation-delay:.2s !important;} .vhero-image{animation-delay:.3s !important;}
   @media(max-width:860px){html body .vhero-head{padding:20px 24px 28px !important;} html body .vhero-image{max-width:calc(100% - 48px) !important;}}
   html body .vhero-content{max-width:none !important;width:min(864px, calc(100% - 48px)) !important;margin-left:auto !important;margin-right:auto !important;padding-left:0 !important;padding-right:0 !important;}
+  /* design principles carousel (2026-11-28) */
+  .pc-head{display:flex;justify-content:flex-end;align-items:center;margin:-8px 0 20px;}
+  .pc-nav{display:flex;align-items:center;gap:10px;}
+  html body .pc-count{font-size:12.5px;color:rgba(232,228,220,.5);letter-spacing:.04em !important;margin-right:6px;}
+  .pc-count b{color:#f2f0ec;font-weight:500;}
+  .pc-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;color:#f2f0ec;font-size:15px;cursor:pointer;transition:background .2s,color .2s;}
+  .pc-btn:hover{background:#f2f0ec;color:#141414;}
+  .pc-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;gap:24px;outline:none;}
+  .pc-track::-webkit-scrollbar{display:none;}
+  .pc-slide{flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;background:#1b1b1d;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:40px;}
+  .pc-top{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+  html body .pc-num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f2f0ec;color:#141414;font-size:13px;font-weight:500;margin-bottom:18px;letter-spacing:0 !important;}
+  html body .pc-left h3{font-size:26px !important;font-weight:400 !important;letter-spacing:-1px !important;line-height:1.15 !important;color:#f2f0ec !important;margin:0 0 12px !important;}
+  html body .pc-sub{color:rgba(232,228,220,.55) !important;line-height:1.45 !important;font-size:13px !important;}
+  .pc-right{padding-top:44px;}
+  html body .pc-right h4{font-size:13px !important;font-weight:500 !important;color:#f2f0ec !important;margin:0 0 4px !important;letter-spacing:-0.2px !important;}
+  html body .pc-right p{font-size:13px !important;line-height:1.45 !important;color:rgba(232,228,220,.75) !important;margin:0 0 14px !important;}
+  html body .pc-right p:last-child{margin-bottom:0 !important;}
+  .pc-imgs{display:flex;gap:0;margin-top:40px;align-items:flex-start;}
+  .pc-imgs img{width:0;height:auto;display:block;}
+  .pc-imgs.single img{width:100%;flex:1 1 auto;}
+  .pc-dots{display:flex;justify-content:center;gap:8px;margin-top:28px;}
+  .pc-dots button{width:6px;height:6px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.25);cursor:pointer;transition:width .3s,background .3s;}
+  .pc-dots button.on{width:20px;border-radius:3px;background:#f2f0ec;}
+  @media(max-width:860px){.pc-slide{padding:24px;}.pc-top{grid-template-columns:1fr;gap:20px;}.pc-right{padding-top:0;}.pc-imgs{flex-wrap:wrap;}.pc-imgs img{width:100% !important;flex:1 1 100% !important;}}
+  .pc-imgs img{height:300px !important;object-fit:cover;}
+  .pc-imgs.single img{object-position:center 55%;}
+  @media(max-width:860px){.pc-imgs img{height:auto !important;}}
+  .pc-slide{display:flex;flex-direction:column;}
+  .pc-imgs{margin-top:auto !important;padding-top:40px;}
+  .pc-slide:nth-child(3) .pc-imgs.single img{object-position:center 72%;}
+  /* principles slides 16:9 (2026-11-28) */
+  html body .pc-slide{aspect-ratio:16/9;padding:32px !important;display:block !important;overflow:hidden;}
+  .pc-grid{display:grid;grid-template-columns:44% 1fr;gap:32px;height:100%;}
+  .pc-text{display:flex;flex-direction:column;min-height:0;}
+  html body .pc-num{margin-bottom:14px !important;}
+  html body .pc-left h3,html body .pc-text h3{font-size:22px !important;font-weight:400 !important;letter-spacing:-1px !important;line-height:1.2 !important;color:#f2f0ec !important;margin:0 0 10px !important;}
+  html body .pc-text .pc-sub{font-size:12.5px !important;line-height:1.4 !important;margin:0 0 18px !important;}
+  html body .pc-points h4{font-size:12.5px !important;font-weight:500 !important;color:#f2f0ec !important;margin:0 0 2px !important;letter-spacing:-0.2px !important;}
+  html body .pc-points p{font-size:12px !important;line-height:1.4 !important;color:rgba(232,228,220,.72) !important;margin:0 0 10px !important;}
+  html body .pc-points p:last-child{margin-bottom:0 !important;}
+  .pc-media{display:grid;gap:10px;min-height:0;align-content:center;}
+  .pc-media.n1{grid-template-rows:1fr;}
+  .pc-media.n2{grid-template-rows:1fr 1fr;}
+  .pc-media img{width:100%;height:100%;min-height:0;object-fit:contain;display:block;}
+  
+  .pc-text{justify-content:center;}
+  /* principles slides: always 16:9, contents scale with card width */
+  .pc-track{container-type:inline-size;}
+  html body .pc-slide{aspect-ratio:16/9 !important;padding:3.7cqw !important;border-radius:1.9cqw !important;}
+  .pc-grid{gap:3.7cqw !important;height:100% !important;grid-template-columns:44% 1fr !important;}
+  html body .pc-num{width:3cqw !important;height:3cqw !important;font-size:1.5cqw !important;margin-bottom:1.6cqw !important;}
+  html body .pc-text h3{font-size:2.56cqw !important;margin:0 0 1.15cqw !important;}
+  html body .pc-text .pc-sub{font-size:1.45cqw !important;margin:0 0 2.1cqw !important;}
+  html body .pc-points h4{font-size:1.45cqw !important;margin:0 0 .25cqw !important;}
+  html body .pc-points p{font-size:1.4cqw !important;margin:0 0 1.15cqw !important;}
+  .pc-media{gap:1.15cqw !important;}
+  .pc-media img{height:100% !important;}
+  @media(max-width:600px){
+    html body .pc-slide{aspect-ratio:auto !important;padding:22px !important;border-radius:14px !important;}
+    .pc-grid{grid-template-columns:1fr !important;gap:18px !important;height:auto !important;}
+    html body .pc-num{width:24px !important;height:24px !important;font-size:12px !important;margin-bottom:12px !important;}
+    html body .pc-text h3{font-size:20px !important;margin-bottom:8px !important;}
+    html body .pc-text .pc-sub,html body .pc-points h4{font-size:13px !important;}
+    html body .pc-points p{font-size:13px !important;margin-bottom:10px !important;}
+    .pc-media img{height:auto !important;}
+  }
+  html body .pc-text .pc-sub{margin-bottom:3.6cqw !important;}
+  .pc-points{border-top:1px solid rgba(255,255,255,.1);padding-top:2.3cqw;}
+  html body .pc-points p{margin-bottom:1.6cqw !important;}
+  @media(max-width:600px){html body .pc-text .pc-sub{margin-bottom:20px !important;}.pc-points{padding-top:16px;}html body .pc-points p{margin-bottom:12px !important;}}
+  .mf-sec .pc-head{margin-top:-28px;}
+  .pc-media video{width:100%;height:100%;min-height:0;object-fit:contain;display:block;background:transparent;}
+  @media(max-width:600px){.pc-media video{height:auto !important;}}
+  .mf-sec .pc-slide:nth-child(2) .pc-grid{grid-template-columns:52% 1fr !important;}
+  .mf-sec .pc-slide:nth-child(2) .pc-text .pc-sub{margin-bottom:2.4cqw !important;}
+  .mf-sec .pc-slide:nth-child(2) .pc-points{padding-top:1.8cqw;}
+  .mf-sec .pc-slide:nth-child(2) .pc-points p{margin-bottom:1.1cqw !important;}
+  /* all slide media same size: 16:9 box */
+  html body .pc-media{display:flex !important;flex-direction:column;justify-content:center;align-items:center;gap:1.15cqw !important;}
+  html body .pc-media img,html body .pc-media video{width:42.4cqw !important;height:23.85cqw !important;flex:0 0 auto;object-fit:cover !important;border-radius:.6cqw;}
+  @media(max-width:600px){html body .pc-media img,html body .pc-media video{width:100% !important;height:auto !important;aspect-ratio:16/9;}}
 </style>
 </head>
 <body>
@@ -630,82 +712,70 @@
   </section>
 
   <!-- MAIN FEATURE 01 -->
-  <section class="bg-feature section-pad reveal">
+  <!-- MAIN FEATURES (carousel) -->
+  <section class="bg-feature section-pad mf-sec">
     <div class="wrap">
-      <div class="label">MAIN FEATURE 01</div>
-      <h2 class="h2">Intent-Driven Conversational Discovery</h2>
-      <p class="body-text feature-intro">Navigating traditional smart TVs requires digging through deep menu trees. With Vision AI, users simply speak to engage with the system without pausing playback or interrupting immersion.</p>
-      <div class="feature-visual"><video class="feature-video" autoplay muted loop playsinline preload="metadata" poster="visionai_assets/feature1_poster.jpg" aria-label="Viewer asks Vision AI to turn up the commentator's voice while watching basketball; AI Sound Controller Pro adjusts the voice level"><source src="visionai_assets/feature1_video.webm" type="video/webm"><source src="visionai_assets/feature1_video.mp4" type="video/mp4"></video></div>
-
-      <div class="ux-row reveal">
-        <h4>Zero-Interruption Voice Controls</h4>
-        <p>Users adjust subtitles, switch picture modes, or launch apps with natural phrases like &ldquo;make the voices clearer&rdquo;&mdash;instantly executed without taking over the full screen.</p>
-      </div>
-      <div class="ux-row reveal">
-        <h4>Contextual Discovery</h4>
-        <p>Casual intents such as &ldquo;something fun and light tonight&rdquo; or &ldquo;who is that actor?&rdquo; return concise, glanceable visual cards directly linked to what is currently playing. Conversations don&rsquo;t end with a single answer: each response links to related videos that can be played right away, turning discovery directly into viewing.</p>
-      </div>
-      <div class="feature-visual" style="margin-top:28px;"><video class="feature-video movie" autoplay muted loop playsinline preload="metadata" poster="visionai_assets/feature1_movie_poster.jpg" aria-label="Viewer asks for a movie to watch tonight and Vision AI answers with recommendations and related content cards"><source src="visionai_assets/feature1_movie.webm" type="video/webm"><source src="visionai_assets/feature1_movie.mp4" type="video/mp4"></video></div>
-
-      <div class="feature-visual feature-pair" style="margin-top:32px;">
-        <img src="visionai_assets/feature1_tv_stats.png" alt="TV showing all-time head-to-head stats between Helena and Veluna with related content cards" style="flex:860 1 0;">
-        <img src="visionai_assets/feature1_related.png" alt="Related content row featuring the Helena mascot with suggested follow-up prompts" style="flex:866 1 0;">
-      </div>
-    </div>
-  </section>
-
-  <!-- MAIN FEATURE 02 -->
-  <section class="bg-feature section-pad reveal" style="padding-top:56px;">
-    <div class="wrap">
-      <div class="label">MAIN FEATURE 02</div>
-      <h2 class="h2">Vision AI Home: In-Context Multitasking</h2>
-      <p class="body-text feature-intro">Conventional TV interfaces force users to choose between watching content or searching menus. Vision AI Home introduces a lightweight, responsive overlay triggered by a single remote click. Designed as a zero-depth UI, topic-based conversations live directly on the home screen, so users never have to move between screens.</p>
-      <div class="feature-visual"><video class="feature-video aibtn" autoplay muted loop playsinline preload="metadata" poster="visionai_assets/home_aibutton_poster.jpg" aria-label="Viewer presses the AI button on the remote and Vision AI Home appears over the content"><source src="visionai_assets/home_aibutton.webm" type="video/webm"><source src="visionai_assets/home_aibutton.mp4" type="video/mp4"></video></div>
-
-      <div class="ux-row reveal">
-        <h4>Non-Disruptive Visual Overlay</h4>
-        <p>Viewers can discover music tracks, identify fashion items, or look up cast members without exiting the active video stream.</p>
-      </div>
-      <div class="ux-row reveal">
-        <h4>Optimized Cognitive Load (A/B Tested)</h4>
-        <p>Rather than overwhelming the screen with endless tiles, we conducted A/B testing to limit the interface to high-confidence, contextually relevant cards&mdash;maximizing discovery while minimizing decision fatigue.</p>
-      </div>
-      <div class="ux-row reveal">
-        <h4>Proactive Today&rsquo;s Topic</h4>
-        <p>Instead of waiting for a search, AI summarizes top news, lifestyle updates, and sports highlights in advance and recommends related videos&mdash;surfacing what viewers may care about before they ask.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- MAIN FEATURE 03 -->
-  <section class="bg-feature section-pad reveal" style="padding-top:56px;">
-    <div class="wrap">
-      <div class="label">MAIN FEATURE 03</div>
-      <h2 class="h2">Ambient Generative Canvas</h2>
-      <p class="body-text feature-intro">Most TVs spend 80% of their day as a lifeless black rectangle in the center of the living room. Vision AI redefines the idle screen into a dynamic, sensing canvas that adapts to the mood of the home.</p>
-
-      <div class="scenario-card reveal">
-        <div class="sc-two">
-          <div class="col"><img src="visionai_assets/feature2b_tv1.png" alt="TV showing mood keyword selection - Unlock your imagination"></div>
-          <div class="col"><img src="visionai_assets/feature2b_tv2.png" alt="TV showing generated visual thumbnail options - What appeals to you"></div>
+      <div class="label">MAIN FEATURES</div>
+      <div class="pc-head">
+        <div class="pc-nav">
+          <span class="pc-count"><b>1</b> / 3</span>
+          <button class="pc-btn prev" type="button" aria-label="Previous feature">&larr;</button>
+          <button class="pc-btn next" type="button" aria-label="Next feature">&rarr;</button>
         </div>
       </div>
-
-      <div class="ux-row reveal">
-        <h4>Prompt-Free Mood Generation</h4>
-        <p>Users simply pick an intuitive atmosphere keyword, and the system generates responsive visuals and background audio tailored to the living space.</p>
+      <div class="pc-track" tabindex="0" aria-roledescription="carousel">
+        <article class="pc-slide" aria-roledescription="slide" aria-label="1 of 3">
+          <div class="pc-grid">
+            <div class="pc-text">
+              <span class="pc-num">1</span>
+              <h3>Intent-Driven Conversational Discovery</h3>
+              <p class="pc-sub">Navigating traditional smart TVs requires digging through deep menu trees. With Vision AI, users simply speak to engage with the system without pausing playback or interrupting immersion.</p>
+              <div class="pc-points">
+                <h4>Zero-Interruption Voice Controls</h4>
+                <p>Users adjust subtitles, switch picture modes, or launch apps with natural phrases like &ldquo;make the voices clearer&rdquo;&mdash;instantly executed without taking over the full screen.</p>
+                <h4>Contextual Discovery</h4>
+                <p>Casual intents such as &ldquo;something fun and light tonight&rdquo; or &ldquo;who is that actor?&rdquo; return concise, glanceable visual cards directly linked to what is currently playing. Conversations don&rsquo;t end with a single answer: each response links to related videos that can be played right away, turning discovery directly into viewing.</p>
+              </div>
+            </div>
+            <div class="pc-media n2"><video class="feature-video " autoplay muted loop playsinline preload="metadata" poster="visionai_assets/feature1_poster.jpg" aria-label="Viewer asks Vision AI to turn up the commentator's voice while watching basketball"><source src="visionai_assets/feature1_video.webm" type="video/webm"><source src="visionai_assets/feature1_video.mp4" type="video/mp4"></video><video class="feature-video movie" autoplay muted loop playsinline preload="metadata" poster="visionai_assets/feature1_movie_poster.jpg" aria-label="Viewer asks for a movie to watch tonight and Vision AI answers with recommendation cards"><source src="visionai_assets/feature1_movie.webm" type="video/webm"><source src="visionai_assets/feature1_movie.mp4" type="video/mp4"></video></div>
+          </div>
+        </article>
+        <article class="pc-slide" aria-roledescription="slide" aria-label="2 of 3">
+          <div class="pc-grid">
+            <div class="pc-text">
+              <span class="pc-num">2</span>
+              <h3>Vision AI Home: In-Context Multitasking</h3>
+              <p class="pc-sub">Conventional TV interfaces force users to choose between watching content or searching menus. Vision AI Home introduces a lightweight, responsive overlay triggered by a single remote click. Designed as a zero-depth UI, topic-based conversations live directly on the home screen, so users never have to move between screens.</p>
+              <div class="pc-points">
+                <h4>Non-Disruptive Visual Overlay</h4>
+                <p>Viewers can discover music tracks, identify fashion items, or look up cast members without exiting the active video stream.</p>
+                <h4>Optimized Cognitive Load (A/B Tested)</h4>
+                <p>Rather than overwhelming the screen with endless tiles, we conducted A/B testing to limit the interface to high-confidence, contextually relevant cards&mdash;maximizing discovery while minimizing decision fatigue.</p>
+                <h4>Proactive Today&rsquo;s Topic</h4>
+                <p>Instead of waiting for a search, AI summarizes top news, lifestyle updates, and sports highlights in advance and recommends related videos&mdash;surfacing what viewers may care about before they ask.</p>
+              </div>
+            </div>
+            <div class="pc-media n1"><video class="feature-video aibtn" autoplay muted loop playsinline preload="metadata" poster="visionai_assets/home_aibutton_poster.jpg" aria-label="Viewer presses the AI button on the remote and Vision AI Home appears over the content"><source src="visionai_assets/home_aibutton.webm" type="video/webm"><source src="visionai_assets/home_aibutton.mp4" type="video/mp4"></video></div>
+          </div>
+        </article>
+        <article class="pc-slide" aria-roledescription="slide" aria-label="3 of 3">
+          <div class="pc-grid">
+            <div class="pc-text">
+              <span class="pc-num">3</span>
+              <h3>Ambient Generative Canvas</h3>
+              <p class="pc-sub">Most TVs spend 80% of their day as a lifeless black rectangle in the center of the living room. Vision AI redefines the idle screen into a dynamic, sensing canvas that adapts to the mood of the home.</p>
+              <div class="pc-points">
+                <h4>Prompt-Free Mood Generation</h4>
+                <p>Users simply pick an intuitive atmosphere keyword, and the system generates responsive visuals and background audio tailored to the living space.</p>
+                <h4>Conversational Atmosphere Tuning</h4>
+                <p>Through casual voice prompts, viewers can refine lighting, tempo, or visual themes, turning the screen from a static appliance into an ambient companion.</p>
+              </div>
+            </div>
+            <div class="pc-media n2"><img src="visionai_assets/feature2b_tv1.png" alt="TV showing mood keyword selection - Unlock your imagination"><img src="visionai_assets/feature2b_tv2.png" alt="TV showing generated visual thumbnail options - What appeals to you"></div>
+          </div>
+        </article>
       </div>
-      <div class="ux-row reveal">
-        <h4>Conversational Atmosphere Tuning</h4>
-        <p>Through casual voice prompts, viewers can refine lighting, tempo, or visual themes, turning the screen from a static appliance into an ambient companion.</p>
-      </div>
-
-      <div class="final-row">
-        <img src="visionai_assets/final_tv_off_v2.png" alt="TV turned off in a living room" style="flex:1.247 1 0;">
-        <div class="arrow">&#8594;</div>
-        <img src="visionai_assets/final_planets_v2.png" alt="TV displaying colorful planets artwork" style="flex:1.553 1 0;">
-        <img src="visionai_assets/final_people.png" alt="People relaxing in a living room with TV art visible" style="flex:1.078 1 0;">
-      </div>
+      <div class="pc-dots"><button class="on" aria-label="Feature 1"></button><button aria-label="Feature 2"></button><button aria-label="Feature 3"></button></div>
     </div>
   </section>
 
@@ -715,53 +785,62 @@
       <div class="label">DESIGN PRINCIPLES &amp; REFLECTIONS</div>
       <p class="body-text principles-intro">There was no established playbook for AI on TV, so we had to define our own principles. Three guided our decisions.</p>
 
-      <div class="principle reveal">
-        <h3 class="p-title">01. Making AI Reasoning Visible &amp; Trustworthy</h3>
-        <p class="body-text">Designing conversational AI for the living room taught me that pure speed doesn&rsquo;t equal user trust. When AI presents answers out of nowhere, users often feel alienated or skeptical.</p>
-        <div class="ux-row">
-          <h4>Externalizing the &ldquo;Why&rdquo;</h4>
-          <p>During testing, engagement increased significantly when the system briefly showed why it recommended a title or recipe rather than simply serving the output.</p>
-        </div>
-        <div class="ux-row">
-          <h4>Step-by-Step Transparency</h4>
-          <p>We designed progressive disclosure cues so viewers can follow the AI&rsquo;s reasoning steps, transforming the interaction from a mysterious black box into an accountable conversation.</p>
-        </div>
-        <div class="ux-row">
-          <h4>Trust Over Speed</h4>
-          <p>In a fast-moving AI market, building user trust mattered more than shipping first. Safeguards around copyright, privacy, and data use were set as top priorities, with every feature reviewed alongside legal from the earliest stages.</p>
-        </div>
-        <div class="img-pair principle-pair">
-          <img src="visionai_assets/principle_gallery_answer.jpg" alt="Vision AI answering a request for Berlin galleries and explaining why it recommends LUMAS works" style="flex:1.778 1 0;">
-          <img src="visionai_assets/recipe_row3_gen.png" alt="TV screen showing the AI's reasoning steps while generating a personalized recipe" style="flex:1.884 1 0;">
+      <div class="pc-head">
+        <div class="pc-nav">
+          <span class="pc-count"><b>1</b> / 3</span>
+          <button class="pc-btn prev" type="button" aria-label="Previous principle">&larr;</button>
+          <button class="pc-btn next" type="button" aria-label="Next principle">&rarr;</button>
         </div>
       </div>
-
-      <div class="principle reveal">
-        <h3 class="p-title">02. Radical Accessibility: Lowering the Prompting Barrier</h3>
-        <p class="body-text">Advanced AI shouldn&rsquo;t require prompt engineering skills. Many living room users&mdash;especially older adults or casual viewers&mdash;struggle to formulate precise natural language queries.</p>
-        <div class="ux-row">
-          <h4>From Prompting to Recognition</h4>
-          <p>Where conventional AI demands articulate prompts, Vision AI utilizes glanceable, card-based visual affordances.</p>
-        </div>
-        <div class="ux-row">
-          <h4>Inclusive by Default</h4>
-          <p>By putting clear, tappable options right on the screen, we drastically reduced both motor and cognitive load, establishing a truly universal interaction model for every family member.</p>
-        </div>
-        <div class="feature-visual principle-img"><img src="visionai_assets/principle_prompt_cards.jpg" alt="Two viewers looking at Vision AI with suggested question cards around the TV screen"></div>
+      <div class="pc-track" tabindex="0" aria-roledescription="carousel">
+        <article class="pc-slide" aria-roledescription="slide" aria-label="1 of 3">
+          <div class="pc-grid">
+            <div class="pc-text">
+              <span class="pc-num">1</span>
+              <h3>Making AI Reasoning Visible &amp; Trustworthy</h3>
+              <p class="pc-sub">Designing conversational AI for the living room taught me that pure speed doesn&rsquo;t equal user trust. When AI presents answers out of nowhere, users often feel alienated or skeptical.</p>
+              <div class="pc-points">
+              <h4>Step-by-Step Transparency</h4>
+              <p>We designed progressive disclosure cues so viewers can follow the AI&rsquo;s reasoning steps, transforming the interaction from a mysterious black box into an accountable conversation.</p>
+              <h4>Trust Over Speed</h4>
+              <p>In a fast-moving AI market, building user trust mattered more than shipping first. Safeguards around copyright, privacy, and data use were set as top priorities, with every feature reviewed alongside legal from the earliest stages.</p></div>
+            </div>
+            <div class="pc-media n2"><img src="visionai_assets/principle_gallery_answer.jpg" alt="Vision AI answering a request for Berlin galleries and explaining why it recommends LUMAS works">
+            <img src="visionai_assets/recipe_row3_gen.png" alt="TV screen showing the AI's reasoning steps while generating a personalized recipe"></div>
+          </div>
+        </article>
+        <article class="pc-slide" aria-roledescription="slide" aria-label="2 of 3">
+          <div class="pc-grid">
+            <div class="pc-text">
+              <span class="pc-num">2</span>
+              <h3>Radical Accessibility: Lowering the Prompting Barrier</h3>
+              <p class="pc-sub">Advanced AI shouldn&rsquo;t require prompt engineering skills. Many living room users&mdash;especially older adults or casual viewers&mdash;struggle to formulate precise natural language queries.</p>
+              <div class="pc-points">
+              <h4>From Prompting to Recognition</h4>
+              <p>Where conventional AI demands articulate prompts, Vision AI utilizes glanceable, card-based visual affordances.</p>
+              <h4>Inclusive by Default</h4>
+              <p>By putting clear, tappable options right on the screen, we drastically reduced both motor and cognitive load, establishing a truly universal interaction model for every family member.</p></div>
+            </div>
+            <div class="pc-media n1"><img src="visionai_assets/principle_prompt_cards.jpg" alt="Two viewers looking at Vision AI with suggested question cards around the TV screen"></div>
+          </div>
+        </article>
+        <article class="pc-slide" aria-roledescription="slide" aria-label="3 of 3">
+          <div class="pc-grid">
+            <div class="pc-text">
+              <span class="pc-num">3</span>
+              <h3>Preserving Agency: From Control to Intentional Dialogue</h3>
+              <p class="pc-sub">The ultimate trap in AI UX is creating passive dependence. If the system automates everything, the user loses their sense of choice.</p>
+              <div class="pc-points">
+              <h4>Fostering Intentional Choice</h4>
+              <p>We shifted the role of TV AI from a command executor to a conversational partner that stimulates curiosity without taking over.</p>
+              <h4>Quiet Coexistence</h4>
+              <p>By blending context-aware suggestions with serene ambient visuals during idle states, the screen respects the physical living space, remaining ready to assist without demanding continuous attention.</p></div>
+            </div>
+            <div class="pc-media n1"><img src="visionai_assets/home_remote_room.jpg" alt="Viewers pressing the AI button on the remote to start a conversation with Vision AI"></div>
+          </div>
+        </article>
       </div>
-
-      <div class="principle reveal">
-        <h3 class="p-title">03. Preserving Agency: From Control to Intentional Dialogue</h3>
-        <p class="body-text">The ultimate trap in AI UX is creating passive dependence. If the system automates everything, the user loses their sense of choice.</p>
-        <div class="ux-row">
-          <h4>Fostering Intentional Choice</h4>
-          <p>We shifted the role of TV AI from a command executor to a conversational partner that stimulates curiosity without taking over.</p>
-        </div>
-        <div class="ux-row">
-          <h4>Quiet Coexistence</h4>
-          <p>By blending context-aware suggestions with serene ambient visuals during idle states, the screen respects the physical living space, remaining ready to assist without demanding continuous attention.</p>
-        </div>
-      </div>
+      <div class="pc-dots"><button class="on" aria-label="Principle 1"></button><button aria-label="Principle 2"></button><button aria-label="Principle 3"></button></div>
     </div>
   </section>
 
@@ -835,6 +914,23 @@
     let t; vp.addEventListener('scroll',()=>{requestAnimationFrame(mark);clearTimeout(t);t=setTimeout(()=>{const i=cur(); if(i<n) jump(i+n); else if(i>=2*n) jump(i-n);},140);},{passive:true});
     vp.tabIndex=0; vp.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
     addEventListener('resize',()=>jump(n+(cur()%n)));
+  });
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.pc-track').forEach(t=>{
+  const head=t.previousElementSibling, dotsWrap=t.nextElementSibling;
+  const slides=[...t.children], n=slides.length, dots=[...dotsWrap.querySelectorAll('button')], cnt=head.querySelector('.pc-count b');
+  const idx=()=>Math.round(t.scrollLeft/(slides[0].offsetWidth+24));
+  const go=i=>{i=(i+n)%n; t.scrollTo({left:slides[i].offsetLeft-slides[0].offsetLeft,behavior:'smooth'});};
+  const upd=()=>{const i=idx(); dots.forEach((d,k)=>d.classList.toggle('on',k===i)); cnt.textContent=i+1;};
+  head.querySelector('.pc-btn.prev').onclick=()=>go(idx()-1);
+  head.querySelector('.pc-btn.next').onclick=()=>go(idx()+1);
+  dots.forEach((d,k)=>d.onclick=()=>go(k));
+  t.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1);} if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1);}});
+  upd();
   });
 })();
 </script>
