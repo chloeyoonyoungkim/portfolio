@@ -597,6 +597,26 @@
   .dnav sup{font-size:9px;margin-left:2px;display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#f2f0ec;color:#141414;vertical-align:4px;font-weight:600;letter-spacing:0;}
   html body .vhero-head{padding-top:48px !important;}
   @media(max-width:860px){.dnav{padding:20px 24px;}.dnav-links{gap:16px;}html body .dnav-links a{font-size:13px !important;}}
+  /* background cards = Ballie design-challenge cards (2026-11-29) */
+  html body .stat-card{background:rgba(40,42,45,.5) !important;border:0 !important;border-radius:10px !important;padding:16px 14px 18px !important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+  html body .stat-card h4{font-size:12px !important;font-weight:500 !important;line-height:1.35 !important;letter-spacing:-0.2px !important;color:#fff !important;margin:0 0 10px !important;}
+  html body .stat-card p{font-size:11.5px !important;font-weight:400 !important;line-height:1.5 !important;letter-spacing:-0.2px !important;color:rgba(255,255,255,.58) !important;}
+  html body .stat-grid{gap:12px !important;}
+  html body .stat-grid{max-width:620px !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
+  @media(max-width:860px){html body .stat-grid{max-width:none !important;grid-template-columns:1fr !important;}}
+  /* CES scenarios: static grid (2026-11-29) */
+  .scg{margin-top:48px;}
+  .scg + .scg{margin-top:40px;}
+  html body .scg-title{font-size:13px !important;font-weight:500 !important;letter-spacing:-0.2px !important;color:#f2f0ec !important;margin:0 0 14px !important;}
+  .scg-grid{display:grid;gap:12px;}
+  .scg-grid.n3{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .scg-grid.n2{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .scg-card{background:rgba(40,42,45,.5);border-radius:10px;padding:12px 12px 16px;display:flex;flex-direction:column;}
+  .scg-media{border-radius:6px;overflow:hidden;aspect-ratio:16/9;margin-bottom:14px;background:#000;}
+  .scg-media img{width:100%;height:100%;object-fit:cover;display:block;}
+  html body .scg-card h4{font-size:12px !important;font-weight:500 !important;line-height:1.35 !important;letter-spacing:-0.2px !important;color:#fff !important;margin:0 0 6px !important;padding:0 2px;}
+  html body .scg-card p{font-size:11.5px !important;font-weight:400 !important;line-height:1.5 !important;letter-spacing:-0.2px !important;color:rgba(255,255,255,.58) !important;margin:0 !important;padding:0 2px;}
+  @media(max-width:860px){.scg-grid.n3,.scg-grid.n2{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -687,46 +707,21 @@
       </div>
 
       <div class="feature-visual sports-video"><video class="feature-video football" autoplay muted loop playsinline preload="metadata" poster="visionai_assets/sports_football_poster.jpg" aria-label="Vision AI recognizes a live football match and switches to AI Football Mode Pro automatically"><source src="visionai_assets/sports_football.webm" type="video/webm"><source src="visionai_assets/sports_football.mp4" type="video/mp4"></video></div>
-      <div class="scc reveal" aria-roledescription="carousel" aria-label="Live Sports Scenario">
-        <h3 class="scc-title">Live Sports Scenario</h3>
-        <div class="scc-wrap">
-          <button class="scc-btn prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="scc-viewport">
-          <article class="scc-card" aria-roledescription="slide" aria-label="1 of 3">
-            <div class="scc-media"><img src="visionai_assets/sports_row1.png" alt="Soccer stadium with teal bounding box overlays"></div>
-            <div class="scc-text"><h4>Real-Time Scene Recognition</h4><p>Detects on-screen sports action instantly to serve context-aware stats and insights.</p></div>
-          </article>
-          <article class="scc-card" aria-roledescription="slide" aria-label="2 of 3">
-            <div class="scc-media"><img src="visionai_assets/sports_row2_v2.png" alt="Soccer players celebrating with voice command bubbles"></div>
-            <div class="scc-text"><h4>Voice Audio Tuning</h4><p>Resolves viewer frustration with loud commentary or stadium noise by letting users isolate or balance crowd and voice levels with simple speech commands.</p></div>
-          </article>
-          <article class="scc-card" aria-roledescription="slide" aria-label="3 of 3">
-            <div class="scc-media"><img src="visionai_assets/sports_row3_v2.png" alt="Soccer match with stat card overlay"></div>
-            <div class="scc-text"><h4>Contextual Q&amp;A</h4><p>Answers live questions (e.g., &ldquo;Who has the momentum today?&rdquo;) with instant, data-backed visual cards.</p></div>
-          </article>
-          </div>
-          <button class="scc-btn next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="scg reveal">
+        <h3 class="scg-title">Live Sports Scenario</h3>
+        <div class="scg-grid n3">
+          <article class="scg-card"><div class="scg-media"><img src="visionai_assets/sports_row1.png" alt="Soccer stadium with teal bounding box overlays"></div><h4>Real-Time Scene Recognition</h4><p>Detects on-screen sports action instantly to serve context-aware stats and insights.</p></article>
+          <article class="scg-card"><div class="scg-media"><img src="visionai_assets/sports_row2_v2.png" alt="Soccer players celebrating with voice command bubbles"></div><h4>Voice Audio Tuning</h4><p>Resolves viewer frustration with loud commentary or stadium noise by letting users isolate or balance crowd and voice levels with simple speech commands.</p></article>
+          <article class="scg-card"><div class="scg-media"><img src="visionai_assets/sports_row3_v2.png" alt="Soccer match with stat card overlay"></div><h4>Contextual Q&amp;A</h4><p>Answers live questions (e.g., &ldquo;Who has the momentum today?&rdquo;) with instant, data-backed visual cards.</p></article>
         </div>
-        <div class="scc-dots"><span class="on"></span><span></span><span></span></div>
       </div>
 
-      <div class="scc reveal" aria-roledescription="carousel" aria-label="Contextual Recipe and Cross-Device Handoff">
-        <h3 class="scc-title">Contextual Recipe &amp; Cross-Device Handoff</h3>
-        <div class="scc-wrap">
-          <button class="scc-btn prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="scc-viewport">
-          <article class="scc-card" aria-roledescription="slide" aria-label="1 of 2">
-            <div class="scc-media"><img src="visionai_assets/recipe_row1_food_v2.png" alt="Close-up food photo with recipe request bubble"></div>
-            <div class="scc-text"><h4>On-Screen Food Recognition</h4><p>Recognizes dishes featured in shows and generates tailored recipes through casual conversation.</p></div>
-          </article>
-          <article class="scc-card" aria-roledescription="slide" aria-label="2 of 2">
-            <div class="scc-media"><img src="visionai_assets/recipe_row3_audience.png" alt="Audience watching kitchen display screen presentation"></div>
-            <div class="scc-text"><h4>Seamless Screen Handoff</h4><p>Pushes the generated recipe directly to connected kitchen displays, letting users cook without losing their place on the main TV.</p></div>
-          </article>
-          </div>
-          <button class="scc-btn next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="scg reveal">
+        <h3 class="scg-title">Contextual Recipe &amp; Cross-Device Handoff</h3>
+        <div class="scg-grid n2">
+          <article class="scg-card"><div class="scg-media"><img src="visionai_assets/recipe_row1_food_v2.png" alt="Close-up food photo with recipe request bubble"></div><h4>On-Screen Food Recognition</h4><p>Recognizes dishes featured in shows and generates tailored recipes through casual conversation.</p></article>
+          <article class="scg-card"><div class="scg-media"><img src="visionai_assets/recipe_row3_audience.png" alt="Audience watching kitchen display screen presentation"></div><h4>Seamless Screen Handoff</h4><p>Pushes the generated recipe directly to connected kitchen displays, letting users cook without losing their place on the main TV.</p></article>
         </div>
-        <div class="scc-dots"><span class="on"></span><span></span></div>
       </div>
     </div>
   </section>
