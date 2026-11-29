@@ -356,13 +356,29 @@
   html body h2,html body h2.reveal{font-size:26px !important;font-weight:400 !important;line-height:1.15 !important;letter-spacing:-1px !important;}
   html body h3.feat4-title,html body .sysover-num{font-size:22px !important;font-weight:400 !important;line-height:1.25 !important;letter-spacing:-1px !important;}
   @media(max-width:860px){html body h2,html body h2.reveal{font-size:22px !important;} html body h3.feat4-title,html body .sysover-num{font-size:19px !important;}}
+  /* detail top nav like landing (2026-11-29) */
+  .back-bar{display:none !important;}
+  .dnav{display:flex;align-items:center;justify-content:space-between;padding:26px calc((100% - min(1080px, calc(100% - 96px)))/2);background:#141414;color:#f2f0ec;font-family:'Inter','Pretendard',sans-serif;-webkit-font-smoothing:antialiased;position:relative;z-index:20;}
+  html body .dnav-name{font-size:13px !important;font-weight:600 !important;letter-spacing:.01em !important;color:inherit !important;text-decoration:none !important;text-transform:none !important;}
+  .dnav-links{display:flex;gap:26px;list-style:none;margin:0;padding:0;}
+  html body .dnav-links a{font-size:14px !important;font-weight:300 !important;letter-spacing:normal !important;text-transform:none !important;color:inherit !important;opacity:.8;text-decoration:none !important;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:2px;transition:opacity .3s,background-size .5s cubic-bezier(.23,1,.32,1);}
+  html body .dnav-links a:hover{opacity:1;background-size:100% 1px;}
+  .dnav sup{font-size:9px;margin-left:2px;display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#f2f0ec;color:#141414;vertical-align:4px;font-weight:600;letter-spacing:0;}
+  html body .hero-head{padding-top:48px !important;}
+  @media(max-width:860px){.dnav{padding:20px 24px;}.dnav-links{gap:16px;}html body .dnav-links a{font-size:13px !important;}}
 </style>
 </head>
 <body>
 
-<div class="back-bar">
-  <a href="index.html#work">&larr; Back to Work</a>
-</div>
+<nav class="dnav" aria-label="Primary">
+  <a href="index.html" class="dnav-name" aria-label="Chloe Kim, home">CHLOE KIM</a>
+  <ul class="dnav-links">
+    <li><a href="index.html#work">Work<sup>4</sup></a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="https://drive.google.com/file/d/10v3whlr5kiQus8UnVnteG7b87m_o5QkR/view?usp=sharing" target="_blank" rel="noopener">Resume</a></li>
+    <li><a href="mailto:chloe_kim@mde.harvard.edu">Email</a></li>
+  </ul>
+</nav>
 
 <div class="hero">
   <div class="hero-bg"></div>
