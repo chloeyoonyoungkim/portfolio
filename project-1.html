@@ -629,6 +629,21 @@
   html body .scg-card p{font-size:13px !important;font-weight:300 !important;line-height:1.45 !important;color:rgba(232,228,220,.72) !important;padding:0 !important;}
   html body .scg + .scg{margin-top:56px !important;}
   html body .scg-title{padding-bottom:14px !important;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:24px !important;}
+  /* feature detail rows smaller (2026-11-29) */
+  html body .ux-row{padding:12px 0 !important;}
+  html body .ux-row h4{font-size:12px !important;font-weight:500 !important;line-height:1.35 !important;}
+  html body .ux-row p{font-size:12px !important;line-height:1.5 !important;}
+  /* tighter gaps between main features (2026-11-29) */
+  html body section.bg-feature[style*="padding-top"]{padding-top:32px !important;}
+  /* CES: brighter rule, no numbers, tighter (2026-11-29) */
+  html body .scg-title{border-bottom-color:rgba(255,255,255,.32) !important;margin-bottom:20px !important;}
+  html body .scg-card h4::before{content:none !important;display:none !important;}
+  html body .scg-media{margin-bottom:12px !important;}
+  html body .scg-card h4{margin-bottom:4px !important;}
+  html body .scg + .scg{margin-top:40px !important;}
+  html body .scg-card p{line-height:1.4 !important;}
+  /* body line-height unified 1.4 (2026-11-29) */
+  html body p:not(.challenge-q):not(.why-lead):not(.p-title):not(.lead),html body .confidential-note,html body .vmeta-value,html body .stat-card p,html body .ux-row p,html body .ux-row h4,html body .scg-card p,html body .pc-text .pc-sub,html body .pc-points p,html body .media-cta{line-height:1.4 !important;}
 </style>
 </head>
 <body>
