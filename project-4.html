@@ -510,6 +510,34 @@
   html body section h2.h2,html body section h2,html body div h2,html body .wrap h2.h2,html body .bg-hero-content > h2,html body .sysover-header h2,html body .final-left h2{font-size:22px !important;line-height:1.25 !important;letter-spacing:-0.8px !important;}
 
   html body .wrap h2.sol-heading{font-size:22px !important;line-height:1.25 !important;letter-spacing:-0.8px !important;}
+
+  /* solutions restructure (2026-11-29) */
+  html body .sc-head{justify-content:flex-start !important;}
+  html body .sc-head .sc-title{margin:0 auto 0 0 !important;}
+  html body .sol-track .legend{gap:14px !important;margin-top:12px !important;}
+  html body .sol-track .legend .dot{width:14px !important;height:14px !important;border-radius:4px !important;}
+  .ut-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px;margin-top:16px;}
+  .ut-card{background:#f3f4f6;border-radius:10px;padding:16px;}
+  .ut-card h5{margin:0 0 6px !important;}
+  .ut-img{display:flex;align-items:center;justify-content:center;padding:12px;}
+  .ut-img img{width:100%;height:auto;}
+  html body .ut-card .scenarios{font-size:12px !important;line-height:1.5 !important;color:#7e7e7e !important;}
+  .ut-find{background:#e6e9fb;}
+  .ut-k{font-size:10.4px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#334fff;margin-bottom:8px;}
+  html body .ut-find p{font-size:12px !important;color:#31356e !important;margin:0 !important;}
+  html body .it-sec .body-text{max-width:640px;}
+  .it-card{background:#f3f4f6;border-radius:12px;padding:24px;margin-top:16px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;}
+  html body .it-card .sol2-cols{display:flex !important;flex-direction:column;gap:16px !important;margin:0 !important;}
+  .it-phones{display:flex;gap:12px;}
+  .it-phones img{height:280px;width:auto;}
+  @media(max-width:860px){.ut-grid,.it-card{grid-template-columns:1fr;}.it-phones img{height:240px;}}
+
+  /* solutions as report-style cards (2026-11-29) */
+  html body .it-sec + .it-sec{padding-top:0 !important;}
+  html body .ut-sec{background:#fff !important;padding-top:24px !important;}
+  html body .it-card .legend{gap:12px !important;margin-top:10px !important;}
+  html body .it-card .legend .dot{width:12px !important;height:12px !important;border-radius:3px !important;}
+  html body .it-card .legend .sw{font-size:12px !important;color:#555 !important;gap:6px !important;}
 </style>
 </head>
 <body>
@@ -731,90 +759,65 @@ Service Define : user scenario, storyboard, IA</p>
   </section>
 
   <!-- SOLUTION 1 -->
-  <section class="bg-white section-pad reveal" style="background:#fff;">
+  <!-- SOLUTION 1 -->
+  <section class="bg-white section-pad reveal it-sec" style="background:#fff;">
     <div class="wrap">
-      
-      <div class="sc-head">
-        <span class="sc-count"><b>1</b> / 3</span>
-        <button class="sc-btn prev" type="button" aria-label="Previous">&larr;</button>
-        <button class="sc-btn next" type="button" aria-label="Next">&rarr;</button>
-      </div>
-      <div class="sol-track" tabindex="0" aria-roledescription="carousel">
-
-      <div class="sol-row">
-        <div class="phone"><img src="kongdoc_assets/signup_phone_v5.png" alt="Sign-up symptom input screen"></div>
-        <div class="text-block">
-          <div class="sol-label">SOLUTION 1</div>
-          <div class="sol-in-title">Quick Logs During Daytime, Detailed Updates Afterwards</div>
-          <h4>Symptom input during sign-up</h4>
-          <p>Children with developmental disabilities often display a recurring set of symptoms. During sign-up, users can search for and select relevant symptoms that their child frequently exhibits. By categorizing these symptoms in advance, the system can later provide tailored content and personalized insights based on the selected symptom types.</p>
+      <div class="label">SOLUTION 1</div>
+      <h2 class="h2">Quick Logs During Daytime, Detailed Updates Afterwards</h2>
+      <div class="it-card">
+        <div class="sol2-cols">
+          <div>
+            <h5>Symptom input during sign-up</h5>
+            <p>Children with developmental disabilities often display a recurring set of symptoms. During sign-up, users can search for and select relevant symptoms that their child frequently exhibits. By categorizing these symptoms in advance, the system can later provide tailored content and personalized insights based on the selected symptom types.</p>
+          </div>
+          <div>
+            <h5>Quick logging during daytime</h5>
+            <p>When a symptom occurs, caregivers are often focused on managing the situation and unable to document it in detail. The Quick Log feature allows users to select a symptom with a single tap, automatically saving the selected symptom along with a timestamp&mdash;minimizing the burden of real-time data entry.</p>
+          </div>
+          <div>
+            <h5>Detailed context logging</h5>
+            <p>Records created via the Quick Log can be expanded later to include contextual information such as triggers, consequences, and calming strategies. This helps analyze behavioral patterns in more depth and creates a valuable record for treatment and professional consultation.</p>
+          </div>
+        </div>
+        <div class="it-phones">
+          <img src="kongdoc_assets/signup_phone_v5.png" alt="Sign-up symptom input screen">
+          <img src="kongdoc_assets/quicklog_phone_v5.png" alt="Quick log screen">
+          <img src="kongdoc_assets/dashboard_phone_v5.png" alt="Home dashboard screen">
         </div>
       </div>
-
-      <div class="sol-row">
-        <div class="phone"><img src="kongdoc_assets/quicklog_phone_v5.png" alt="Quick log screen"></div>
-        <div class="text-block">
-          <div class="sol-label">SOLUTION 1</div>
-          <div class="sol-in-title">Quick Logs During Daytime, Detailed Updates Afterwards</div>
-          <h4>Quick logging during daytime</h4>
-          <p>When a symptom occurs, caregivers are often focused on managing the situation and unable to document it in detail. The Quick Log feature allows users to select a symptom with a single tap, automatically saving the selected symptom along with a timestamp&mdash;minimizing the burden of real-time data entry.</p>
-        </div>
-      </div>
-
-      <div class="sol-row">
-        <div class="phone"><img src="kongdoc_assets/dashboard_phone_v5.png" alt="Home dashboard screen"></div>
-        <div class="text-block">
-          <div class="sol-label">SOLUTION 1</div>
-          <div class="sol-in-title">Quick Logs During Daytime, Detailed Updates Afterwards</div>
-          <h4>Detailed context logging</h4>
-          <p>Records created via the Quick Log can be expanded later to include contextual information such as triggers, consequences, and calming strategies. This helps analyze behavioral patterns in more depth and creates a valuable record for treatment and professional consultation.</p>
-        </div>
-      </div>
-      </div>
-      <div class="sc-dots"><button class="on" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div>
     </div>
   </section>
 
-  <!-- SOLUTION 2 (schedule) -->
-  <section class="bg-white section-pad reveal" style="background:#fff;">
+  <!-- SOLUTION 2 -->
+  <section class="bg-white section-pad reveal it-sec" style="background:#fff;">
     <div class="wrap">
-      <div class="sol-label">SOLUTION 2</div>
-      <h2 class="sol-heading">Shared Behavior Logging Across All Caregivers</h2>
-
-      <div class="sol-row">
-        <div class="phone"><img src="kongdoc_assets/calendar_phone_v5.png" alt="Shared schedule calendar screen"></div>
-        <div class="text-block">
-          <h4>Logging Based on Shared Schedule</h4>
-          <p>In most cases, parenting is not handled solely by the parents. Grandparents and childcare providers are often involved in the child&rsquo;s daily care. This leads to gaps in behavioral records and fragmented information. By linking behavior logging to a shared schedule, caregivers who spend time with the child are prompted to record observations in a timely and structured way.</p>
-          <div class="legend">
+      <div class="label">SOLUTION 2</div>
+      <h2 class="h2">Shared Behavior Logging Across All Caregivers</h2>
+      <div class="it-card">
+        <div class="sol2-cols">
+          <div>
+            <h5>Logging Based on Shared Schedule</h5>
+            <p>In most cases, parenting is not handled solely by the parents. Grandparents and childcare providers are often involved in the child&rsquo;s daily care. This leads to gaps in behavioral records and fragmented information. By linking behavior logging to a shared schedule, caregivers who spend time with the child are prompted to record observations in a timely and structured way.</p>
+            <div class="legend">
             <span class="sw"><span class="dot my"></span> My schedule</span>
             <span class="sw"><span class="dot others"></span> Others</span>
             <span class="sw"><span class="dot today"></span> Today</span>
           </div>
-        </div>
-      </div>
-
-      <div class="testing-box">
-        <h4>User Testing with Target Users</h4>
-        <p>A core-feature MVP was developed as an Android app and tested with target users through user testing (UT) sessions.</p>
-        <div class="testing-flex">
-          <img src="kongdoc_assets/testing_thumbs_v3m.png" alt="User testing scenario screens">
-          <div class="scenarios">
-            <h5>Test Scenarios</h5>
-            1) Log a problem behavior using the quick record feature<br>
-            2) Add detailed notes and photos later as a developmental diary<br>
-            3) Browse and review previously logged records
           </div>
-          <div class="insight-note">Step 2 (detailed input) was found to be quick and convenient. However, users found it difficult to locate and interpret past records intuitively.</div>
+        </div>
+        <div class="it-phones">
+          <img src="kongdoc_assets/calendar_phone_v5.png" alt="Shared schedule calendar screen">
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SOLUTION 2 (reports) -->
-  <section class="bg-white section-pad reveal" style="background:#fff;padding-top:0;">
+  <!-- ITERATION: SOLUTION 3 -->
+  <section class="bg-white section-pad reveal it-sec" style="background:#fff;">
     <div class="wrap">
-      <div class="sol2-box">
+      <div class="label">SOLUTION 3</div>
+      <h2 class="h2">Visualized Reports for Clinical Communication</h2>
+      <div class="it-card">
         <div class="sol2-cols">
           <div>
             <h5>Building Objective Data</h5>
@@ -825,15 +828,34 @@ Service Define : user scenario, storyboard, IA</p>
             <p>The reporting feature prioritizes delivering only clinically relevant information in a short time frame. Informed by physician interviews, it allows filtering by symptom and time to surface trends in frequency and severity.</p>
           </div>
         </div>
-        <div class="sol2-phones">
-          <div><img src="kongdoc_assets/report_phone1_v5.png" alt="Response reports - behavioral patterns chart"></div>
-          <div><img src="kongdoc_assets/report_phone2_v5.png" alt="Response reports - all records list"></div>
+        <div class="it-phones">
+          <img src="kongdoc_assets/report_phone1_v5.png" alt="Response reports - behavioral patterns chart">
+          <img src="kongdoc_assets/report_phone2_v5.png" alt="Response reports - all records list">
         </div>
       </div>
     </div>
   </section>
 
-<footer>
+<!-- USER TESTING -->
+  <section class="bg-page section-pad reveal ut-sec">
+    <div class="wrap">
+      <div class="label">USER TESTING</div>
+      <h2 class="h2">Testing the MVP with target users</h2>
+      <p class="body-text">A core-feature MVP was developed as an Android app and tested with target users through user testing (UT) sessions.</p>
+      <div class="ut-grid">
+        <div class="ut-card ut-img"><img src="kongdoc_assets/testing_thumbs_v3m.png" alt="User testing scenario screens"></div>
+        <div class="ut-card"><div class="scenarios">
+            <h5>Test Scenarios</h5>
+            1) Log a problem behavior using the quick record feature<br>
+            2) Add detailed notes and photos later as a developmental diary<br>
+            3) Browse and review previously logged records
+          </div></div>
+        <div class="ut-card ut-find"><div class="ut-k">Finding</div><p>Step 2 (detailed input) was found to be quick and convenient. However, users found it difficult to locate and interpret past records intuitively.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
   <div class="wrap">
     <span>&copy; 2026 Chloe Kim</span>
     <a href="index.html#work">&larr; Back to Work</a>
@@ -862,20 +884,6 @@ Service Define : user scenario, storyboard, IA</p>
   }
 </script>
 
-<script>
-(function(){
-  const t=document.querySelector('.sol-track'); if(!t) return;
-  const slides=[...t.children], dots=[...document.querySelectorAll('.sc-dots button')], cnt=document.querySelector('.sc-count b');
-  const n=slides.length, idx=()=>Math.round(t.scrollLeft/(slides[0].offsetWidth+16));
-  const go=i=>{i=(i+n)%n; t.scrollTo({left:slides[i].offsetLeft-t.offsetLeft,behavior:'smooth'});};
-  const upd=()=>{const i=idx(); dots.forEach((d,k)=>d.classList.toggle('on',k===i)); cnt.textContent=i+1;};
-  document.querySelector('.sc-btn.prev').onclick=()=>go(idx()-1); document.querySelector('.sc-btn.next').onclick=()=>go(idx()+1);
-  dots.forEach((d,k)=>d.onclick=()=>go(k));
-  t.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
-  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1);} if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1);}});
-  upd();
-})();
-</script>
 <script>
 (function(){
   const t=document.querySelector('.insight-grid'); if(!t) return;
