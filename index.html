@@ -650,6 +650,42 @@
   html body .hero-info-block.jk .jk-sub{margin-top:20px !important;}
 
   html body .hero-info-block.jk{padding-top:160px !important;padding-bottom:96px !important;}
+
+  /* about: smaller photo, text matched to photo height (2026-11-29) */
+  html body .about-body{grid-template-columns:260px minmax(0,1fr) !important;gap:40px !important;align-items:stretch !important;max-width:58rem !important;padding-left:1.5rem !important;padding-right:1.5rem !important;}
+  html body .about-body img{max-width:260px !important;width:260px !important;}
+  html body .about-body .about-col:first-child{padding:0 !important;justify-content:flex-start !important;}
+  html body .about-body .about-col:last-child{padding:0 !important;display:flex;flex-direction:column;justify-content:space-between;max-width:560px;}
+  html body .about-body .about-col h2{font-size:22px !important;line-height:1.25 !important;letter-spacing:-0.8px !important;margin:0 0 12px !important;}
+  html body .about-body .about-col p{font-size:13px !important;line-height:1.4 !important;margin:0 0 10px !important;letter-spacing:-0.2px !important;}
+  html body .about-section{padding-top:128px !important;padding-bottom:48px !important;}
+  @media(max-width:860px){html body .about-body{grid-template-columns:1fr !important;gap:24px !important;}html body .about-body .about-col:last-child{justify-content:flex-start;}}
+
+  /* about page on 864 grid (2026-11-29) */
+  html body .about-body{max-width:none !important;width:min(864px,calc(100vw - 48px)) !important;padding-left:0 !important;padding-right:0 !important;}
+  html body .info-grid > .info-col{width:min(864px,calc(100vw - 48px)) !important;max-width:none !important;margin-left:auto !important;margin-right:auto !important;padding-left:0 !important;padding-right:0 !important;box-sizing:border-box;}
+  html body .contact-bottom{width:min(864px,calc(100vw - 48px)) !important;max-width:none !important;margin-left:auto !important;margin-right:auto !important;padding-left:0 !important;padding-right:0 !important;box-sizing:border-box;}
+  html body .contact-bottom .contact-col{padding-left:0 !important;padding-right:0 !important;}
+  html body .contact-bottom{grid-template-columns:1fr !important;}
+
+  /* email like exp-name; intro natural spacing (2026-11-29) */
+  html body .contact-email-big{font-style:normal !important;font-family:'Pretendard',sans-serif !important;font-size:18px !important;font-weight:400 !important;letter-spacing:-0.5px !important;line-height:1.4 !important;color:#171a1d !important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(0,0,0,.25);display:inline-block;margin:0 24px 6px 0 !important;}
+  html body .about-body .about-col:last-child{justify-content:flex-start !important;}
+  html body .about-body .about-col h2{margin-bottom:14px !important;}
+  html body .about-body .about-col p{margin:0 0 12px !important;}
+
+  /* about page vertical tighten (2026-11-29) */
+  html body .about-section{padding-bottom:32px !important;}
+  html body .info-col{padding-top:16px !important;padding-bottom:16px !important;}
+  html body .info-grid .s-label,html body .contact-bottom .s-label{margin-bottom:12px !important;}
+  html body .exp-row{padding-top:10px !important;padding-bottom:10px !important;}
+  html body .contact-col{padding-top:20px !important;padding-bottom:20px !important;}
+
+  /* about headline smaller, narrower text column (2026-11-29) */
+  html body .about-body .about-col h2{font-size:18px !important;line-height:1.35 !important;letter-spacing:-0.5px !important;}
+  html body .about-body .about-col:last-child{max-width:500px !important;}
+
+  html body .about-body .about-col:last-child{justify-content:center !important;align-self:stretch;}
 </style>
 </head>
 <body>
@@ -711,7 +747,7 @@
       <img src="about_photo.jpg" alt="Chloe YoonYoung Kim" style="width:100%; max-width:320px; aspect-ratio:320/382; height:auto; border-radius:16px; object-fit:cover; display:block;">
     </div>
     <div class="about-col">
-      <h2 style="font-size:clamp(1.3rem,2vw,1.7rem);font-weight:500;margin-bottom:1.5rem;text-align:left;">I&rsquo;m Chloe &mdash; I design how people talk to, understand, and live with AI.</h2>
+      <h2 style="font-size:clamp(1.3rem,2vw,1.7rem);font-weight:500;margin-bottom:1.5rem;text-align:left;">Hello, I&rsquo;m Chloe! I&rsquo;m passionate about inspiring, empowering user experiences. Recently, I have worked on robot experiences, designing them to become genuine companions.</h2>
       <p>I spent four years at Samsung designing interactions for AI TVs, home robots, and connected devices. That work made me curious about how technology should behave when it becomes part of everyday life.</p>
       <p>I&rsquo;m drawn to the small moments that shape our relationship with AI: when it speaks, when it stays quiet, and how people know what it&rsquo;s doing. I use research and prototyping to make those interactions easier to understand and control.</p>
       <p>I&rsquo;m now studying Design Engineering at Harvard, where I&rsquo;m exploring human&ndash;AI interaction beyond the screen, especially in health and well-being.</p>

@@ -682,12 +682,32 @@
   html body section h2.h2,html body section h2,html body div h2,html body .wrap h2.h2,html body .bg-hero-content > h2,html body .sysover-header h2,html body .final-left h2{font-size:22px !important;line-height:1.25 !important;letter-spacing:-0.8px !important;}
 
   /* confidential note under title (2026-11-29) */
-  html body .conf-note{font-size:12px;font-weight:300;line-height:1.4;letter-spacing:-0.2px;max-width:820px;margin:12px 0 0;opacity:.75;}
+  html body .conf-note{font-size:12px;font-weight:300;line-height:1.4;letter-spacing:-0.2px;max-width:820px;margin:12px 0 0;}
 
   html body .conf-note,html body .conf-note *{letter-spacing:-0.2px !important;font-size:12px !important;}
-  html body .conf-note{background:rgba(255,255,255,.04) !important;border:1px solid rgba(255,255,255,.08) !important;border-radius:14px !important;padding:20px 26px !important;color:rgba(232,228,220,.74) !important;opacity:1 !important;margin:20px 0 0 !important;max-width:820px;box-sizing:border-box;}
+  html body .conf-note{background:rgba(255,255,255,.04) !important;border:1px solid rgba(255,255,255,.08) !important;border-radius:14px !important;padding:20px 26px !important;color:rgba(232,228,220,.74) !important;margin:20px 0 0 !important;max-width:820px;box-sizing:border-box;}
 
   html body .conf-note{margin-top:12px !important;width:fit-content !important;max-width:100% !important;}
+
+  /* confidential note entrance (2026-11-29) */
+  html body .conf-note{animation:rise 1s cubic-bezier(.23,1,.32,1) .26s both;}
+  @media (prefers-reduced-motion:reduce){html body .conf-note{animation:none;}}
+
+  /* features vertical tighten (2026-11-29) */
+  html body .feature-intro{margin-bottom:0 !important;}
+  html body section.bg-feature .feature-visual,html body section.bg-feature .scenario-card{margin-top:20px !important;}
+  html body section.bg-feature .feature-visual + .ux-row,html body section.bg-feature .scenario-card + .ux-row{margin-top:8px !important;}
+  html body section.bg-feature .ux-row{padding:10px 0 !important;}
+  html body section.bg-feature{padding-bottom:40px !important;}
+
+  /* principles: title + side arrows (2026-11-29) */
+  html body .principles-title{margin:0 0 16px !important;max-width:760px;}
+  .pc-frame{position:relative;}
+  html body .pc-head{justify-content:flex-end !important;margin:0 0 10px !important;}
+  .pc-side{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:40px !important;height:40px !important;background:#141414 !important;}
+  .pc-side:hover{background:#f2f0ec !important;color:#141414 !important;}
+  .pc-side.prev{left:-64px;} .pc-side.next{right:-64px;}
+  @media(max-width:1000px){.pc-side.prev{left:-8px;} .pc-side.next{right:-8px;}}
 </style>
 </head>
 <body>
@@ -864,15 +884,15 @@
   <section class="bg-feature section-pad principles">
     <div class="wrap">
       <div class="label">DESIGN PRINCIPLES &amp; REFLECTIONS</div>
-      <p class="body-text principles-intro">There was no established playbook for AI on TV, so we had to define our own principles. Three guided our decisions.</p>
+      <h2 class="h2 principles-title">There was no established playbook for AI on TV, so we had to define our own principles.</h2>
 
       <div class="pc-head">
         <div class="pc-nav">
           <span class="pc-count"><b>1</b> / 3</span>
-          <button class="pc-btn prev" type="button" aria-label="Previous principle">&larr;</button>
-          <button class="pc-btn next" type="button" aria-label="Next principle">&rarr;</button>
+          
         </div>
       </div>
+      <div class="pc-frame"><button class="pc-btn prev pc-side" type="button" aria-label="Previous principle">&larr;</button><button class="pc-btn next pc-side" type="button" aria-label="Next principle">&rarr;</button>
       <div class="pc-track" tabindex="0" aria-roledescription="carousel">
         <article class="pc-slide" aria-roledescription="slide" aria-label="1 of 3">
           <div class="pc-grid">
@@ -920,6 +940,7 @@
             <div class="pc-media n1"><img src="visionai_assets/home_remote_room.jpg" alt="Viewers pressing the AI button on the remote to start a conversation with Vision AI"></div>
           </div>
         </article>
+      </div>
       </div>
       <div class="pc-dots"><button class="on" aria-label="Principle 1"></button><button aria-label="Principle 2"></button><button aria-label="Principle 3"></button></div>
     </div>
@@ -1001,13 +1022,13 @@
 <script>
 (function(){
   document.querySelectorAll('.pc-track').forEach(t=>{
-  const head=t.previousElementSibling, dotsWrap=t.nextElementSibling;
+  const sec=t.closest('section'), head=sec.querySelector('.pc-head'), dotsWrap=sec.querySelector('.pc-dots');
   const slides=[...t.children], n=slides.length, dots=[...dotsWrap.querySelectorAll('button')], cnt=head.querySelector('.pc-count b');
   const idx=()=>Math.round(t.scrollLeft/(slides[0].offsetWidth+24));
   const go=i=>{i=(i+n)%n; t.scrollTo({left:slides[i].offsetLeft-slides[0].offsetLeft,behavior:'smooth'});};
   const upd=()=>{const i=idx(); dots.forEach((d,k)=>d.classList.toggle('on',k===i)); cnt.textContent=i+1;};
-  head.querySelector('.pc-btn.prev').onclick=()=>go(idx()-1);
-  head.querySelector('.pc-btn.next').onclick=()=>go(idx()+1);
+  sec.querySelector('.pc-btn.prev').onclick=()=>go(idx()-1);
+  sec.querySelector('.pc-btn.next').onclick=()=>go(idx()+1);
   dots.forEach((d,k)=>d.onclick=()=>go(k));
   t.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
   t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1);} if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1);}});

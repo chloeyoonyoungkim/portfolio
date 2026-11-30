@@ -517,6 +517,19 @@
   @media(max-width:768px){html body h2,html body h2.h2,html body .h2{font-size:19px !important;}}
 
   html body section h2.h2,html body section h2,html body div h2,html body .wrap h2.h2,html body .bg-hero-content > h2,html body .sysover-header h2,html body .final-left h2{font-size:22px !important;line-height:1.25 !important;letter-spacing:-0.8px !important;}
+
+  /* mobility shift arrow (2026-11-29) */
+  html body .ms-box .shift-row{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important;align-items:center !important;}
+  .shift-arrow-x{font-size:16px;color:rgba(232,228,220,.6);line-height:1;padding:0 2px;}
+  @media(max-width:860px){html body .ms-box .shift-row{grid-template-columns:1fr !important;}.shift-arrow-x{transform:rotate(90deg);justify-self:center;}}
+  html body .ms-box{padding:14px 12px !important;}
+  html body .ms-box .shift-row{gap:6px !important;}
+  html body .ms-box .shift-col{padding:12px 10px 12px !important;}
+  html body .ms-box .shift-list li{letter-spacing:-0.3px !important;}
+
+  /* challenge table values dimmer (2026-11-29) */
+  html body .challenge-band .dq-val{color:rgba(232,228,220,.74) !important;}
+  html body .challenge-band .dq-key{color:rgba(232,228,220,.45) !important;}
 </style>
 </head>
 <body>
@@ -572,6 +585,7 @@
             <li>Driving as the primary task</li>
           </ul>
         </div>
+        <div class="shift-arrow-x" aria-hidden="true">&rarr;</div>
         <div class="shift-col">
           <div class="shift-title">Passenger-Centered Mobility</div>
           <ul class="shift-list">
