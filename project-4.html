@@ -425,6 +425,40 @@
   html body .insight-grid .row2{display:contents !important;}
   html body .insight-grid .insight-card{flex:0 0 calc((100% - 24px) / 3) !important;max-width:none !important;width:auto !important;margin:0 !important;scroll-snap-align:start;box-sizing:border-box;}
   @media(max-width:860px){html body .insight-grid .insight-card{flex-basis:85% !important;}}
+
+  /* solution slides 16:9, smaller UI (2026-11-29) */
+  html body .sol-track .sol-row{aspect-ratio:16/9;padding:32px 56px !important;gap:48px !important;align-items:center !important;justify-content:center;}
+  html body .sol-track .sol-row .phone{display:flex;align-items:center;height:100%;}
+  html body .sol-track .sol-row .phone img{width:auto !important;height:min(100%,360px) !important;max-height:100%;}
+  html body .sol-track .sol-row .text-block{flex:0 1 380px !important;}
+  html body .sol-track .sol-row .text-block p{max-width:380px !important;}
+  @media(max-width:860px){html body .sol-track .sol-row{aspect-ratio:auto;padding:24px !important;gap:20px !important;}html body .sol-track .sol-row .phone img{height:300px !important;}}
+
+  /* solution label+title inside slides (2026-11-29) */
+  html body .sol-track .sol-label{margin:0 0 6px !important;}
+  .sol-in-title{font-size:22px;font-weight:400;letter-spacing:-1px;line-height:1.25;color:#1f1f1f;margin:0 0 20px;}
+  html body .sc-head{margin:0 0 14px !important;}
+
+  /* slides: text left, white card (2026-11-29) */
+  html body .sol-track .sol-row{flex-direction:row-reverse !important;background:#fff !important;border:1px solid rgba(0,0,0,.08);}
+  @media(max-width:860px){html body .sol-track .sol-row{flex-direction:column !important;}}
+
+  /* ux writing: two boxes side by side (2026-11-29) */
+  .ux-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;}
+  html body .ux-grid2 .ux-block{max-width:none !important;margin:0 !important;padding:22px 24px !important;}
+  html body .ux-grid2 .ux-block p{max-width:none !important;}
+  @media(max-width:860px){.ux-grid2{grid-template-columns:1fr;}}
+
+  /* stat cards like other pages' research cards (2026-11-29) */
+  html body .stat-grid{gap:12px !important;}
+  html body .stat-card{background:#fff !important;border:0 !important;border-radius:10px !important;padding:16px 14px 18px !important;box-shadow:none !important;}
+  html body .stat-card h4{font-size:12px !important;font-weight:500 !important;color:#1f1f1f !important;margin:0 0 10px !important;line-height:1.4 !important;letter-spacing:-0.2px !important;}
+  html body .stat-card h4 br{display:none;}
+  html body .stat-card p{line-height:1.4 !important;}
+
+  /* problem diagram smaller (2026-11-29) */
+  html body .diagram-box{margin:20px 0 !important;text-align:left;}
+  html body .diagram-box img{width:min(620px,100%) !important;height:auto;display:inline-block;}
 </style>
 </head>
 <body>
@@ -484,15 +518,15 @@
       <div class="photo-strip"><img src="kongdoc_assets/background_photos.png" alt="Volunteering with children"></div>
       <div class="stat-grid">
         <div class="stat-card">
-          <h4>High Treatment Costs<br>&amp; Long Wait Times</h4>
+          <h4>High Treatment Costs &amp; Long Wait Times</h4>
           <p>The cost of effective autism treatment is extremely high. Applied Behavior Analysis (ABA), one of the most widely recognized treatment methods, can cost up to &#8361;4 million per month for full-time sessions. (Autism Partnership Korea)</p>
         </div>
         <div class="stat-card">
-          <h4>Rising Prevalence<br>of ASD</h4>
+          <h4>Rising Prevalence of ASD</h4>
           <p>According to the CDC, the prevalence of autism spectrum disorder in the United States has risen sharply, from 1 in 166 children (0.67%) in 2004 to 1 in 68 (1.46%) in 2016, and further to 1 in 59 (1.69%) in 2018.</p>
         </div>
         <div class="stat-card">
-          <h4>Importance<br>of Early Intervention</h4>
+          <h4>Importance of Early Intervention</h4>
           <p>Early intervention plays a critical role in improving developmental outcomes for children with autism. Missing this window often leads to significantly higher costs and longer treatment periods later in life.</p>
         </div>
       </div>
@@ -630,8 +664,9 @@ Service Define : user scenario, storyboard, IA</p>
     <div class="wrap">
       <div class="label">UX WRITING</div>
       <h2 class="h2">I defined writing principles to provide emotional warmth and reduce the burden of documentation.</h2>
+      <div class="ux-grid2">
       <div class="ux-block">
-        <h4>Warm encouragement<br>for emotionally burdened users</h4>
+        <h4>Warm encouragement for emotionally burdened users</h4>
         <p>Parents of children with developmental disabilities experience the highest levels of stress among caregivers of children with illnesses or disabilities. I recognized that warm, encouraging communication is a crucial element in supporting consistent and sustainable record-keeping.</p>
         <div>
           <span class="bubble purple">&ldquo;You&rsquo;re already a wonderful mom, just by being present.&rdquo;</span><br>
@@ -646,14 +681,14 @@ Service Define : user scenario, storyboard, IA</p>
           <span class="bubble blue">"Do these symptoms or behaviors occur repeatedly?"</span>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
   <!-- SOLUTION 1 -->
   <section class="bg-white section-pad reveal" style="background:#fff;">
     <div class="wrap">
-      <div class="sol-label">SOLUTION 1</div>
-      <h2 class="sol-heading">Quick Logs During Daytime, Detailed Updates Afterwards</h2>
+      
       <div class="sc-head">
         <span class="sc-count"><b>1</b> / 3</span>
         <button class="sc-btn prev" type="button" aria-label="Previous">&larr;</button>
@@ -664,6 +699,8 @@ Service Define : user scenario, storyboard, IA</p>
       <div class="sol-row">
         <div class="phone"><img src="kongdoc_assets/signup_phone_v5.png" alt="Sign-up symptom input screen"></div>
         <div class="text-block">
+          <div class="sol-label">SOLUTION 1</div>
+          <div class="sol-in-title">Quick Logs During Daytime, Detailed Updates Afterwards</div>
           <h4>Symptom input during sign-up</h4>
           <p>Children with developmental disabilities often display a recurring set of symptoms. During sign-up, users can search for and select relevant symptoms that their child frequently exhibits. By categorizing these symptoms in advance, the system can later provide tailored content and personalized insights based on the selected symptom types.</p>
         </div>
@@ -672,6 +709,8 @@ Service Define : user scenario, storyboard, IA</p>
       <div class="sol-row">
         <div class="phone"><img src="kongdoc_assets/quicklog_phone_v5.png" alt="Quick log screen"></div>
         <div class="text-block">
+          <div class="sol-label">SOLUTION 1</div>
+          <div class="sol-in-title">Quick Logs During Daytime, Detailed Updates Afterwards</div>
           <h4>Quick logging during daytime</h4>
           <p>When a symptom occurs, caregivers are often focused on managing the situation and unable to document it in detail. The Quick Log feature allows users to select a symptom with a single tap, automatically saving the selected symptom along with a timestamp&mdash;minimizing the burden of real-time data entry.</p>
         </div>
@@ -680,6 +719,8 @@ Service Define : user scenario, storyboard, IA</p>
       <div class="sol-row">
         <div class="phone"><img src="kongdoc_assets/dashboard_phone_v5.png" alt="Home dashboard screen"></div>
         <div class="text-block">
+          <div class="sol-label">SOLUTION 1</div>
+          <div class="sol-in-title">Quick Logs During Daytime, Detailed Updates Afterwards</div>
           <h4>Detailed context logging</h4>
           <p>Records created via the Quick Log can be expanded later to include contextual information such as triggers, consequences, and calming strategies. This helps analyze behavioral patterns in more depth and creates a valuable record for treatment and professional consultation.</p>
         </div>
