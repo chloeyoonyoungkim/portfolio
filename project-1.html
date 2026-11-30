@@ -661,6 +661,14 @@
   html body .pc-points h4{font-size:1.395cqw !important;}
   html body .pc-points p{font-size:1.395cqw !important;color:rgba(232,228,220,.55) !important;}
   footer .wrap a[href="index.html#work"]{display:none !important;}
+
+  /* hero meta + feature03 no box (2026-11-29) */
+  html body .scenario-card{background:none !important;border:0 !important;padding:0 !important;border-radius:0 !important;}
+  html body .scenario-card .sc-two{gap:12px !important;}
+  html body .scenario-card img{border-radius:6px;}
+  html body .vhero-meta .vmeta-label{display:block;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:12px;}
+  html body .vhero-content .confidential-note{margin:36px 0 0 !important;}
+  html body .vmeta-value,html body .vmeta-value *,html body .confidential-note{letter-spacing:-0.2px !important;line-height:1.4 !important;}
 </style>
 </head>
 <body>
@@ -686,13 +694,13 @@
       <img src="visionai_assets/hero_welcome_c.jpg" alt="Samsung TV showing the Vision AI home screen with Copilot and Perplexity cards">
     </div>
     <div class="vhero-content">
-      <div class="confidential-note">Some details of this project are confidential. This case study shares publicly available information and what I learned along the way. If you&rsquo;d like to chat about my experience, feel free to email me! &#128522;</div>
       <div class="vhero-meta">
         <div class="meta-col"><span class="vmeta-label">My Role</span><span class="vmeta-value">UX Designer<br>&amp; Interaction Designer</span></div>
         <div class="meta-col"><span class="vmeta-label">The Team</span><span class="vmeta-value">The project was developed by a cross-functional team including UX and visual designers, AI researchers, software engineers, and product managers.</span></div>
         <div class="meta-col"><span class="vmeta-label">Launch</span><span class="vmeta-value">Launched in 38 countries, since expanded worldwide across Samsung TV models</span></div>
         <div class="meta-col"><span class="vmeta-label">Awards</span><span class="vmeta-value">The Edison Awards 2025<br><a class="award-link" href="https://ifdesign.com/en/winner-ranking/project/samsung-vision-ai-tv/758333" target="_blank" rel="noopener">IF Awards Finalist 2026</a></span></div>
       </div>
+      <div class="confidential-note">Some details of this project are confidential. This case study shares publicly available information and what I learned along the way. If you&rsquo;d like to chat about my experience, feel free to email me! &#128522;</div>
     </div>
   </div>
 
@@ -787,11 +795,6 @@
         <p>Casual intents such as &ldquo;something fun and light tonight&rdquo; or &ldquo;who is that actor?&rdquo; return concise, glanceable visual cards directly linked to what is currently playing. Conversations don&rsquo;t end with a single answer: each response links to related videos that can be played right away, turning discovery directly into viewing.</p>
       </div>
       <div class="feature-visual" style="margin-top:28px;"><video class="feature-video movie" autoplay muted loop playsinline preload="metadata" poster="visionai_assets/feature1_movie_poster.jpg" aria-label="Viewer asks for a movie to watch tonight and Vision AI answers with recommendations and related content cards"><source src="visionai_assets/feature1_movie.webm" type="video/webm"><source src="visionai_assets/feature1_movie.mp4" type="video/mp4"></video></div>
-
-      <div class="feature-visual feature-pair" style="margin-top:32px;">
-        <img src="visionai_assets/feature1_tv_stats.png" alt="TV showing all-time head-to-head stats between Helena and Veluna with related content cards" style="flex:860 1 0;">
-        <img src="visionai_assets/feature1_related.png" alt="Related content row featuring the Helena mascot with suggested follow-up prompts" style="flex:866 1 0;">
-      </div>
     </div>
   </section>
 
