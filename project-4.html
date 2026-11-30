@@ -597,6 +597,19 @@
   html body .sx-slide .it-phones{min-width:0;justify-self:start !important;gap:10px !important;}
   html body .sx-slide .it-phones img{height:auto !important;width:150px;flex:0 1 150px;min-width:0;}
   @media(max-width:860px){html body .sx-slide .it-card{grid-template-columns:1fr !important;}}
+
+  /* user testing as one box (2026-11-29) */
+  html body .ut-grid{background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:12px;padding:20px;gap:24px !important;align-items:start;grid-template-columns:0.9fr 1fr 1fr !important;}
+  html body .ut-grid .ut-card{background:none !important;border:0 !important;border-radius:0 !important;padding:0 !important;}
+  html body .ut-grid .ut-find{background:#e6e9fb !important;border-radius:8px !important;padding:14px 16px !important;}
+  html body .ut-grid .ut-img{padding:0 !important;}
+  @media(max-width:860px){html body .ut-grid{grid-template-columns:1fr !important;}}
+
+  /* UT: image left, scenarios above finding (2026-11-29) */
+  html body .ut-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) !important;align-items:center !important;}
+  .ut-stack{display:flex;flex-direction:column;gap:16px;}
+  html body .ut-grid .ut-img img{border-radius:6px;}
+  @media(max-width:860px){html body .ut-grid{grid-template-columns:1fr !important;}}
 </style>
 </head>
 <body>
@@ -902,16 +915,18 @@ Service Define : user scenario, storyboard, IA</p>
       <h2 class="h2">Testing the MVP with target users</h2>
       <p class="body-text">A core-feature MVP was developed as an Android app and tested with target users through user testing (UT) sessions.</p>
       <div class="ut-grid">
-        <div class="ut-card ut-img"><img src="kongdoc_assets/testing_thumbs_v3m.png" alt="User testing scenario screens"></div>
-        <div class="ut-card"><div class="scenarios">
+        <div class="ut-card ut-img"><img src="kongdoc_assets/testing_screens.jpg" alt="User testing scenario screens"></div>
+        <div class="ut-stack">
+          <div class="ut-card"><div class="scenarios">
             <h5>Test Scenarios</h5>
             1) Log a problem behavior using the quick record feature<br>
             2) Add detailed notes and photos later as a developmental diary<br>
             3) Browse and review previously logged records
           </div></div>
-        <div class="ut-card ut-find"><div class="ut-k">Finding</div><p>Step 2 (detailed input) was found to be quick and convenient. However, users found it difficult to locate and interpret past records intuitively.</p></div>
+          <div class="ut-card ut-find"><div class="ut-k">Finding</div><p>Step 2 (detailed input) was found to be quick and convenient. However, users found it difficult to locate and interpret past records intuitively.</p></div>
       </div>
-    </div>
+        </div>
+      </div>
   </section>
 
   <footer>
