@@ -288,6 +288,7 @@
   html body .fx-intro,html body .lead-sub,html body .reflection-sec .learn p,html body .showcase li,html body .flow li > span:last-child,html body .featured .points span{line-height:1.45 !important;}
   html body .featured .points li{margin-top:10px !important;}
   html body .featured .points li:first-child{margin-top:0 !important;}
+  html body .featured .points span{line-height:1.4 !important;margin-top:2px;}
   /* detail top nav like landing (2026-11-29) */
   .back-bar{display:none !important;}
   .dnav{display:flex;align-items:center;justify-content:space-between;padding:26px calc((100% - min(1080px, calc(100% - 96px)))/2);background:#F8F2D8;color:#171A1D;font-family:'Inter','Pretendard',sans-serif;-webkit-font-smoothing:antialiased;position:relative;z-index:20;}
@@ -313,8 +314,44 @@
   html body .flow li > span:last-child{font-size:12px !important;line-height:1.4 !important;color:#6b7178 !important;}
 
   /* type spec alignment (2026-11-29) */
-  html body .card p{font-size:12px !important;font-weight:300 !important;}
+  html body .opp .card p{font-size:12px !important;font-weight:300 !important;line-height:1.4 !important;}
   html body .note,html body .hero-info .note,html body .oi-count{font-size:12px !important;}
+
+  /* 12px item level (2026-11-29) */
+  html body .oi-right h4{font-size:12px !important;}
+  html body .oi-right p{font-size:12px !important;line-height:1.4 !important;}
+  html body .featured .points b,html body .featured .points span{font-size:12px !important;}
+  html body .hero-info .points span{font-size:12px !important;}
+
+  /* hero video tighter + smaller (2026-11-29) */
+  html body .title-top{padding-bottom:24px !important;}
+  html body .hero-video .yt{width:min(720px,calc(100vw - 48px)) !important;margin:0 0 0 max(24px,calc((100vw - var(--col)) / 2)) !important;}
+
+  /* key decisions box (2026-11-29) */
+  html body .featured .points{background:#f3f1ea;border-radius:8px;padding:16px 20px 18px !important;margin-top:12px !important;}
+  html body .featured .points li:first-child{margin-top:0 !important;}
+  html body .featured .points span{line-height:1.4 !important;margin-top:2px;}
+
+  /* featured: tighter vertical rhythm (2026-11-29) */
+  html body .featured .fx-block{margin-top:28px !important;}
+  html body .featured .fx-block .label{margin-bottom:10px !important;}
+  html body .featured .row{margin-top:24px !important;}
+
+  /* natural line breaks (2026-11-29) */
+  html body p,html body li,html body li span,html body .lead{text-wrap:pretty;}
+  @media(max-width:860px){br.kb{display:none;}}
+
+  /* flow: number + title on one line (2026-11-29) */
+  html body .flow .n{display:inline-block !important;margin:0 8px 0 0 !important;}
+  html body .flow b{display:inline-block !important;margin-bottom:6px !important;}
+
+
+  /* flow cards: inline "01 Notice — text" (2026-11-29) */
+  html body .flow li{line-height:1.4 !important;font-size:12px !important;}
+  html body .flow .n{display:inline !important;margin:0 6px 0 0 !important;}
+  html body .flow b{display:inline !important;margin:0 !important;}
+  html body .flow b::after{content:"\2014";margin:0 6px;color:var(--muted);font-weight:300;}
+  html body .flow li > span:last-child{display:inline !important;}
 </style>
 </head>
 <body>
@@ -395,14 +432,14 @@
       <ol class="flow">
         <li><span class="n">01</span><b>Notice</b><span>Ballie recognizes a household member arriving and checks whether they are passing through or turning toward it.</span></li>
         <li><span class="n">02</span><b>Approach</b><span>It moves toward the entrance and stops at a comfortable distance, staying out of the walking path.</span></li>
-        <li><span class="n">03</span><b>Greet</b><span>A personalized welcome is projected on the floor with a short voice greeting; if the person pauses, Ballie offers more, such as weather or the day&rsquo;s schedule.</span></li>
+        <li><span class="n">03</span><b>Greet</b><span>Projects a personalized welcome with a short voice greeting, sharing more if they linger.</span></li>
         <li><span class="n">04</span><b>Step Back</b><span>Once the moment passes, Ballie returns to a calm resting spot at the edge of the room.</span></li>
       </ol>
     </div>
     <div class="fx-block">
       <span class="label">Key Design Decisions</span>
       <ul class="points">
-        <li><b>Greet only when the person is receptive</b><span>Proximity signals and computer vision distinguish a quick walk past from intentional engagement, so greetings start only when someone is ready for them.</span></li>
+        <li><b>Greet only when the person is receptive</b><span>Proximity signals and computer vision distinguish a quick walk past from intentional engagement,<br class="kb"> so greetings start only when someone is ready for them.</span></li>
         <li><b>Match the greeting to the moment</b><span>A brief chime during a busy morning rush; a richer multimodal greeting with weather or schedules when the person lingers nearby.</span></li>
         <li><b>Stay present without being in the way</b><span>Calm resting postures and peripheral positions keep Ballie approachable without blocking household traffic or demanding attention.</span></li>
       </ul>
