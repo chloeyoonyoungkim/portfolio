@@ -458,6 +458,31 @@
   html body .sysover-col .sysover-img{aspect-ratio:4/3 !important;height:auto !important;border-radius:6px;margin-top:0 !important;}
   html body .sysover-header{padding-bottom:32px !important;}
   @media(max-width:860px){html body .sysover-grid{gap:28px;}}
+
+  /* background: horizontal compact (2026-11-29) */
+  html body .bg-hero{min-height:0 !important;display:block !important;}
+  html body .bg-hero-content{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);column-gap:32px;align-items:start;width:min(864px,calc(100vw - 48px));max-width:none !important;margin:0 auto;}
+  html body .bg-hero-content > .s-label:first-child,html body .bg-hero-content > h2{grid-column:1 / -1;}
+  html body .bg-hero-content > h2{max-width:none !important;margin-bottom:16px !important;}
+  html body .bg-hero-content > p{grid-column:1;grid-row:3 / span 2;max-width:none !important;font-size:13px !important;margin:0 !important;}
+  html body .bg-hero-content > .ms-label{grid-column:2;grid-row:3;margin:2px 0 10px !important;}
+  html body .bg-hero .shift-row{grid-column:2;grid-row:4;grid-template-columns:1fr 1fr !important;gap:10px !important;max-width:none !important;margin:0 !important;}
+  html body .bg-hero .shift-col{padding:14px 16px 16px !important;border-radius:10px !important;margin:0 !important;transform:none !important;align-self:stretch;}
+  html body .bg-hero .shift-title{font-size:12px !important;font-weight:500 !important;margin-bottom:8px !important;letter-spacing:-0.2px;}
+  html body .bg-hero .shift-list li{font-size:12px !important;letter-spacing:-0.2px;}
+  html body .bg-hero .shift-list{gap:4px !important;}
+  @media(max-width:860px){html body .bg-hero-content{grid-template-columns:1fr;}html body .bg-hero-content > p,html body .bg-hero-content > .ms-label,html body .bg-hero .shift-row{grid-column:1;grid-row:auto;}html body .bg-hero-content > .ms-label{margin-top:24px !important;}}
+
+  @media(max-width:860px){br.kb{display:none;}}
+
+  /* mobility shift inside panel (2026-11-29) */
+  html body .bg-hero-content > .ms-box{grid-column:2;grid-row:3 / span 2;background:rgba(12,12,32,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;padding:16px 16px 16px;}
+  html body .ms-box .ms-label{display:block;margin:0 0 12px !important;}
+  html body .ms-box .shift-row{grid-column:auto;grid-row:auto;}
+  html body .ms-box .shift-col{background:rgba(255,255,255,.06) !important;backdrop-filter:none !important;padding:12px 12px 14px !important;}
+  html body .ms-box .shift-row{gap:8px !important;}
+  html body .ms-box .shift-list li{white-space:nowrap;}
+  @media(max-width:860px){html body .bg-hero-content > .ms-box{grid-column:1;grid-row:auto;margin-top:24px;}}
 </style>
 </head>
 <body>
@@ -498,10 +523,11 @@
     <div class="bg-hero-overlay"></div>
     <div class="bg-hero-content">
       <span class="s-label">Background</span>
-      <h2>When driving is no longer the primary task, the interior becomes an experience platform.</h2>
+      <h2>When driving is no longer the primary task,<br class="kb"> the interior becomes an experience platform.</h2>
       <p>Autonomous mobility transforms passengers&rsquo; attention from driving to activities such as entertainment, work, conversation, and rest. However, bringing gaming into the vehicle introduces a new challenge: the experience must support immersion without isolating passengers or allowing screens to dominate the shared space.</p>
 
-      <span class="s-label" style="margin-top:3rem;">Mobility Shift</span>
+      <div class="ms-box">
+      <span class="s-label ms-label">Mobility Shift</span>
       <div class="shift-row">
         <div class="shift-col">
           <div class="shift-title">Driver-Centered Mobility</div>
@@ -521,6 +547,7 @@
             <li>Multiple activities across the journey</li>
           </ul>
         </div>
+      </div>
       </div>
     </div>
   </div>
