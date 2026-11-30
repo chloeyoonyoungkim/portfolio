@@ -563,6 +563,40 @@
   @media(max-width:860px){html body .sx-slide .it-card{grid-template-columns:1fr !important;}html body .sx-slide .it-phones{justify-self:start;}}
 
   html body .sx-slide .it-phones{justify-self:start !important;}
+
+  /* target box compact (2026-11-29) */
+  html body .target-box{padding:22px 24px !important;margin-top:16px !important;}
+  html body .target-box .label{margin-bottom:8px !important;}
+  html body .target-box h3{margin:0 0 12px !important;}
+  html body .target-flex{gap:24px !important;align-items:flex-start !important;}
+  html body .target-flex img{flex:0 0 auto !important;width:440px !important;max-width:100% !important;}
+  html body .target-flex .side-text{padding-top:0 !important;max-width:300px;}
+
+  /* target box narrower (2026-11-29) */
+  html body .target-box{width:fit-content !important;max-width:100% !important;box-sizing:border-box;}
+  html body .target-flex .side-text{max-width:250px !important;flex:0 0 250px !important;line-height:1.35 !important;}
+
+  /* insight cards light gray (2026-11-29) */
+  html body .bg-insights .insight-card{background:#f6f6f6 !important;}
+
+  /* hero image = wrap content width (2026-11-29) */
+  html body .hero-visual img{width:calc(min(100vw,1440px) - 40.28vw) !important;}
+  @media(max-width:860px){html body .hero-visual img{width:calc(100vw - 56px) !important;}}
+
+  /* background vertical rhythm (2026-11-29) */
+  html body .hero-info:not(.hero-head){padding-bottom:0 !important;}
+  html body .meta-row{padding-bottom:24px !important;}
+  html body .photo-strip{margin-top:20px !important;}
+  html body .stat-grid{margin-top:12px !important;}
+
+  /* ux writing cards light gray (2026-11-29) */
+  html body .ux-grid2 .ux-block{background:#ededef !important;}
+
+  /* solution cards: narrower text, phones shrink-to-fit (2026-11-29) */
+  html body .sx-slide .it-card{grid-template-columns:300px minmax(0,1fr) !important;gap:24px !important;}
+  html body .sx-slide .it-phones{min-width:0;justify-self:start !important;gap:10px !important;}
+  html body .sx-slide .it-phones img{height:auto !important;width:150px;flex:0 1 150px;min-width:0;}
+  @media(max-width:860px){html body .sx-slide .it-card{grid-template-columns:1fr !important;}}
 </style>
 </head>
 <body>
@@ -649,7 +683,7 @@
         <div class="label">TARGET USER GROUP</div>
         <h3>Caregivers during the initiation and management phase of developmental therapy</h3>
         <div class="target-flex">
-          <img src="kongdoc_assets/target_group.png" alt="Target user group stages">
+          <img src="kongdoc_assets/target_group_tight.png" alt="Target user group stages">
           <div class="side-text">Caregivers&rsquo; needs and decision-making priorities shift depending on their psychological state, parenting stage, and position within the treatment journey.</div>
         </div>
       </div>

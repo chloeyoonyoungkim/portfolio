@@ -366,6 +366,27 @@
   html body .conf-note{background:rgba(0,0,0,.06) !important;border-radius:12px !important;padding:16px 22px !important;color:#3f444a !important;opacity:1 !important;margin:20px 0 0 !important;max-width:820px;box-sizing:border-box;}
 
   html body .conf-note{margin-top:12px !important;width:fit-content !important;max-width:100% !important;}
+
+  /* tighter vertical spacing in featured (2026-11-29) */
+  html body .featured .points li{margin-top:6px !important;}
+  html body .featured .points li:first-child{margin-top:0 !important;}
+  html body .featured .points b{margin-bottom:2px !important;}
+  html body .featured .points span{margin-top:0 !important;}
+  html body .featured .fx-block{margin-top:20px !important;}
+  html body .featured .row{margin-top:18px !important;}
+
+  /* hero-info spacing tighten (2026-11-29) */
+  html body .hero-info .points.focus li + li{margin-top:2px !important;}
+  html body .hero-info .info2{margin-top:28px !important;}
+  html body .hero-info .info2 .label{padding-bottom:8px !important;margin-bottom:8px !important;}
+  html body section.hero-info{padding-bottom:56px !important;}
+
+  /* reflection side by side (2026-11-29) */
+  .learn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:12px;}
+  html body .learn-grid .learn{margin:0 !important;padding:0 !important;border:0 !important;}
+  html body .learn-grid .learn h2{font-size:16px !important;font-weight:500 !important;letter-spacing:-0.3px !important;line-height:1.35 !important;margin:0 0 8px !important;}
+  html body .learn-grid .learn p{max-width:none !important;}
+  @media(max-width:860px){.learn-grid{grid-template-columns:1fr;gap:24px;}}
 </style>
 </head>
 <body>
@@ -542,6 +563,7 @@
 <section class="sec reflection-sec">
   <div class="col">
     <span class="label">Reflection</span>
+    <div class="learn-grid">
     <div class="learn">
       <h2>Designing for the right amount of attention</h2>
       <p>Working on Ballie taught me that timing is part of what a robot communicates. A brief greeting can acknowledge someone&rsquo;s arrival while letting them continue with their routine. When the robot needs help, a more explicit cue can make it clear what happened and what the person can do. I came away with a question I now bring to other interactions: How much attention does this moment deserve?</p>
@@ -550,6 +572,7 @@
       <h2>From appliance to companion</h2>
       <p>Testing in real homes showed how people&rsquo;s expectations shifted over time. Ballie started out as a smart home device, but small movements, respectful distance, and responsive greetings made it feel more like a presence in the home&mdash;especially for people living alone and families with care needs. Functional utility became the baseline; the real design work was in how Ballie shows up.</p>
     </div>
+  </div>
   </div>
 </section>
 
