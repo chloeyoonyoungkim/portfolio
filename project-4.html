@@ -538,6 +538,31 @@
   html body .it-card .legend{gap:12px !important;margin-top:10px !important;}
   html body .it-card .legend .dot{width:12px !important;height:12px !important;border-radius:3px !important;}
   html body .it-card .legend .sw{font-size:12px !important;color:#555 !important;gap:6px !important;}
+
+  /* solution cards white + hairline (2026-11-29) */
+  html body .it-card,html body .ut-card:not(.ut-find){background:#fff !important;border:1px solid rgba(0,0,0,.1) !important;}
+
+  /* solutions carousel, side arrows (2026-11-29) */
+  .sx-frame{position:relative;}
+  .sx-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;gap:24px;outline:none;}
+  .sx-track::-webkit-scrollbar{display:none;}
+  .sx-slide{flex:0 0 100%;scroll-snap-align:start;min-width:0;}
+  html body .sx-slide .it-card{min-height:300px;}
+  .sx-btn{position:absolute;top:calc(50% + 20px);transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:#fff;color:#222;font-size:16px;cursor:pointer;z-index:2;transition:background .2s,color .2s;}
+  .sx-btn:hover{background:#222;color:#fff;}
+  .sx-btn.prev{left:-64px;} .sx-btn.next{right:-64px;}
+  .sx-dots{margin-top:18px !important;}
+  @media(max-width:1000px){.sx-btn.prev{left:-8px;} .sx-btn.next{right:-8px;}}
+
+  /* phone UI hairline (2026-11-29) */
+  html body .it-phones img{border:1px solid rgba(0,0,0,.12);border-radius:12px;box-sizing:border-box;}
+
+  /* uniform text column width in solution cards (2026-11-29) */
+  html body .sx-slide .it-card{grid-template-columns:368px 1fr !important;}
+  html body .sx-slide .it-phones{justify-self:end;}
+  @media(max-width:860px){html body .sx-slide .it-card{grid-template-columns:1fr !important;}html body .sx-slide .it-phones{justify-self:start;}}
+
+  html body .sx-slide .it-phones{justify-self:start !important;}
 </style>
 </head>
 <body>
@@ -758,25 +783,28 @@ Service Define : user scenario, storyboard, IA</p>
     </div>
   </section>
 
-  <!-- SOLUTION 1 -->
-  <!-- SOLUTION 1 -->
-  <section class="bg-white section-pad reveal it-sec" style="background:#fff;">
-    <div class="wrap">
+  <!-- SOLUTIONS (carousel) -->
+  <section class="bg-white section-pad reveal it-sec sx-sec" style="background:#fff;">
+    <div class="wrap sx-wrap">
+      <div class="sx-frame">
+      <button class="sx-btn prev" type="button" aria-label="Previous solution">&larr;</button>
+      <div class="sx-track" tabindex="0" aria-roledescription="carousel">
+        <div class="sx-slide">
       <div class="label">SOLUTION 1</div>
       <h2 class="h2">Quick Logs During Daytime, Detailed Updates Afterwards</h2>
       <div class="it-card">
         <div class="sol2-cols">
           <div>
             <h5>Symptom input during sign-up</h5>
-            <p>Children with developmental disabilities often display a recurring set of symptoms. During sign-up, users can search for and select relevant symptoms that their child frequently exhibits. By categorizing these symptoms in advance, the system can later provide tailored content and personalized insights based on the selected symptom types.</p>
+            <p>Children with ASD often show a recurring set of symptoms. During sign-up, users select the ones their child frequently exhibits, so the system can later provide personalized insights.</p>
           </div>
           <div>
             <h5>Quick logging during daytime</h5>
-            <p>When a symptom occurs, caregivers are often focused on managing the situation and unable to document it in detail. The Quick Log feature allows users to select a symptom with a single tap, automatically saving the selected symptom along with a timestamp&mdash;minimizing the burden of real-time data entry.</p>
+            <p>When a symptom occurs, caregivers are busy managing the situation. Quick Log saves the symptom and a timestamp with a single tap.</p>
           </div>
           <div>
             <h5>Detailed context logging</h5>
-            <p>Records created via the Quick Log can be expanded later to include contextual information such as triggers, consequences, and calming strategies. This helps analyze behavioral patterns in more depth and creates a valuable record for treatment and professional consultation.</p>
+            <p>Quick Logs can be expanded later with triggers, consequences, and calming strategies, building a richer record for pattern analysis and clinical consultation.</p>
           </div>
         </div>
         <div class="it-phones">
@@ -785,12 +813,8 @@ Service Define : user scenario, storyboard, IA</p>
           <img src="kongdoc_assets/dashboard_phone_v5.png" alt="Home dashboard screen">
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- SOLUTION 2 -->
-  <section class="bg-white section-pad reveal it-sec" style="background:#fff;">
-    <div class="wrap">
+        </div>
+        <div class="sx-slide">
       <div class="label">SOLUTION 2</div>
       <h2 class="h2">Shared Behavior Logging Across All Caregivers</h2>
       <div class="it-card">
@@ -809,12 +833,8 @@ Service Define : user scenario, storyboard, IA</p>
           <img src="kongdoc_assets/calendar_phone_v5.png" alt="Shared schedule calendar screen">
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ITERATION: SOLUTION 3 -->
-  <section class="bg-white section-pad reveal it-sec" style="background:#fff;">
-    <div class="wrap">
+        </div>
+        <div class="sx-slide">
       <div class="label">SOLUTION 3</div>
       <h2 class="h2">Visualized Reports for Clinical Communication</h2>
       <div class="it-card">
@@ -833,10 +853,15 @@ Service Define : user scenario, storyboard, IA</p>
           <img src="kongdoc_assets/report_phone2_v5.png" alt="Response reports - all records list">
         </div>
       </div>
+        </div>
+      </div>
+      <button class="sx-btn next" type="button" aria-label="Next solution">&rarr;</button>
+      </div>
+      <div class="sc-dots sx-dots"><button class="on" aria-label="Solution 1"></button><button aria-label="Solution 2"></button><button aria-label="Solution 3"></button></div>
     </div>
   </section>
 
-<!-- USER TESTING -->
+  <!-- USER TESTING -->
   <section class="bg-page section-pad reveal ut-sec">
     <div class="wrap">
       <div class="label">USER TESTING</div>
@@ -896,6 +921,20 @@ Service Define : user scenario, storyboard, IA</p>
   const upd=()=>{const i=idx(),v=vis(); cnt.innerHTML=(i+1)+(v>1?'&ndash;'+Math.min(n,i+v):'');};
   document.querySelector('.ig-prev').onclick=()=>go(idx()-1); document.querySelector('.ig-next').onclick=()=>go(idx()+1);
   t.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true}); window.addEventListener('resize',upd); upd();
+})();
+</script>
+<script>
+(function(){
+  const t=document.querySelector('.sx-track'); if(!t) return;
+  const slides=[...t.children], n=slides.length, dots=[...document.querySelectorAll('.sx-dots button')];
+  const idx=()=>Math.round(t.scrollLeft/(slides[0].offsetWidth+24));
+  const go=i=>{i=(i+n)%n; t.scrollTo({left:slides[i].offsetLeft-t.offsetLeft,behavior:'smooth'});};
+  const upd=()=>{const i=idx(); dots.forEach((d,k)=>d.classList.toggle('on',k===i));};
+  document.querySelector('.sx-btn.prev').onclick=()=>go(idx()-1); document.querySelector('.sx-btn.next').onclick=()=>go(idx()+1);
+  dots.forEach((d,k)=>d.onclick=()=>go(k));
+  t.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1);} if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1);}});
+  upd();
 })();
 </script>
 </body>
