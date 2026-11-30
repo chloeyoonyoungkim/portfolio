@@ -459,6 +459,27 @@
   /* problem diagram smaller (2026-11-29) */
   html body .diagram-box{margin:20px 0 !important;text-align:left;}
   html body .diagram-box img{width:min(620px,100%) !important;height:auto;display:inline-block;}
+
+  /* text style cleanup (2026-11-29) */
+  html body h1,html body h3,html body .sol-in-title{color:#1f1f1f !important;}
+  html body h4,html body h5,html body .badge{color:#1f1f1f !important;line-height:1.4 !important;}
+  html body .quote,html body .rcard .quote{font-weight:500 !important;}
+  html body .feature-card,html body .feature-card *,html body .sol2-cols,html body .sol2-cols *{text-align:left !important;}
+  html body .feature-card .emoji{display:block;}
+
+  /* spacing tighten (2026-11-29) */
+  html body section.section-pad{padding-top:40px !important;padding-bottom:40px !important;}
+  html body section.section-pad:has(.testing-box){padding-bottom:12px !important;}
+  html body h2,html body .h2{margin-bottom:12px !important;}
+  html body .sol-heading{margin-bottom:14px !important;}
+  html body .feature-grid{margin-top:0 !important;}
+  html body .ig-nav{margin-top:-4px !important;margin-bottom:12px !important;}
+  html body .sol-row:not(.sol-track .sol-row){padding:28px 32px !important;}
+  html body .testing-box{padding:24px 28px !important;}
+  html body .sol2-box{padding:26px 28px !important;}
+
+  /* secondary 13 -> 12 (2026-11-29) */
+  html body .meta-col p,html body .doc-therapist-grid p,html body .rcard .quote,html body .testing-flex .scenarios,html body .testing-flex .insight-note,html body .sol2-cols p{font-size:12px !important;letter-spacing:-0.2px !important;}
 </style>
 </head>
 <body>
@@ -642,17 +663,17 @@ Service Define : user scenario, storyboard, IA</p>
       <div class="feature-grid">
         <div class="feature-card">
           <div class="emoji">&#128214;</div>
-          <h4>Guided logging<br>for busy routines</h4>
+          <h4>Guided logging for busy routines</h4>
           <p>Reduce documentation burden through quick, structured prompts that caregivers can complete during busy routines.</p>
         </div>
         <div class="feature-card">
           <div class="emoji">&#127968;</div>
-          <h4>Shared behavior logs and<br>schedule management</h4>
+          <h4>Shared behavior logs and schedule management</h4>
           <p>Enable multiple caregivers to collaboratively manage a shared schedule and behavioral records. This ensures all stakeholders are &ldquo;on the same page&rdquo; regarding the child&rsquo;s developmental status.</p>
         </div>
         <div class="feature-card">
           <div class="emoji">&#128200;</div>
-          <h4>Visualized reports<br>for clinical communication</h4>
+          <h4>Visualized reports for clinical communication</h4>
           <p>Provide summarized, visual reports highlighting only the most relevant data for clinical use. This helps caregivers quickly and clearly communicate during short medical appointments.</p>
         </div>
       </div>
