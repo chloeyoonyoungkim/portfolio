@@ -480,6 +480,36 @@
 
   /* secondary 13 -> 12 (2026-11-29) */
   html body .meta-col p,html body .doc-therapist-grid p,html body .rcard .quote,html body .testing-flex .scenarios,html body .testing-flex .insight-note,html body .sol2-cols p{font-size:12px !important;letter-spacing:-0.2px !important;}
+
+  html body .rcard p.quote.quote,html body .rcard .doc-therapist-grid p:not(.meta-line):not(.quote){font-size:12px !important;letter-spacing:-0.2px !important;}
+
+  /* research badges as labels, lighter quotes (2026-11-29) */
+  html body .rcard .badge{background:none !important;padding:0 !important;border:0 !important;box-shadow:none !important;font-size:10.4px !important;font-weight:500 !important;letter-spacing:.14em !important;text-transform:uppercase;color:#7e7e7e !important;margin:0 0 10px !important;display:block !important;}
+  html body .rcard p.quote.quote{font-weight:400 !important;}
+  html body .rcard.tall img{width:78% !important;display:block;margin:14px auto 0 !important;}
+
+  /* target user title smaller (2026-11-29) */
+  html body .target-box h3{font-size:16px !important;font-weight:500 !important;letter-spacing:-0.3px !important;line-height:1.35 !important;margin:0 0 14px !important;}
+
+  /* insight cards: no inner box, compact (2026-11-29) */
+  html body .insight-card{padding:16px 16px 18px !important;border-radius:10px !important;}
+  html body .insight-card h4{margin:0 0 8px !important;}
+  html body .insight-card .q{background:none !important;padding:0 !important;border:0 !important;border-radius:0 !important;margin:0 !important;}
+  html body .insight-grid .insight-card{flex-basis:calc((100% - 24px) / 3) !important;}
+  html body .insight-grid{align-items:stretch;}
+
+  /* insights + features merged (2026-11-29) */
+  html body .fd-sub{font-size:16px !important;font-weight:500 !important;letter-spacing:-0.3px !important;line-height:1.35 !important;color:#1f1f1f !important;margin:32px 0 12px !important;}
+  html body .bg-insights .feature-card{background:#fff !important;border:0 !important;border-radius:10px !important;padding:16px 16px 18px !important;min-height:0 !important;}
+  html body .bg-insights .feature-card .emoji{font-size:18px !important;margin-bottom:8px !important;}
+  html body .bg-insights .feature-grid{gap:12px !important;}
+
+  /* section titles 22px (2026-11-29) */
+  html body h2,html body .h2{font-size:22px !important;line-height:1.25 !important;letter-spacing:-0.8px !important;}
+
+  html body section h2.h2,html body section h2,html body div h2,html body .wrap h2.h2,html body .bg-hero-content > h2,html body .sysover-header h2,html body .final-left h2{font-size:22px !important;line-height:1.25 !important;letter-spacing:-0.8px !important;}
+
+  html body .wrap h2.sol-heading{font-size:22px !important;line-height:1.25 !important;letter-spacing:-0.8px !important;}
 </style>
 </head>
 <body>
@@ -621,7 +651,7 @@ Service Define : user scenario, storyboard, IA</p>
   <!-- KEY INSIGHTS -->
   <section class="bg-insights section-pad reveal">
     <div class="wrap">
-      <div class="label">KEY INSIGHTS</div>
+      <div class="label">KEY INSIGHTS &amp; FEATURE DEFINITIONS</div>
       <h2 class="h2">Caregivers need an easier way to capture, share, and communicate a child&rsquo;s behavioral progress.</h2>
       <div class="ig-nav">
         <span class="ig-count"><b>1&ndash;3</b> / 5</span>
@@ -652,14 +682,8 @@ Service Define : user scenario, storyboard, IA</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- FEATURE DEFINITIONS -->
-  <section class="bg-white section-pad reveal" style="background:#fff;">
-    <div class="wrap">
-      <div class="label">FEATURE DEFINITIONS</div>
-      <h2 class="h2">Turning fragmented observations into shared, actionable records.</h2>
+      <h3 class="fd-sub">Turning fragmented observations into shared, actionable records.</h3>
       <div class="feature-grid">
         <div class="feature-card">
           <div class="emoji">&#128214;</div>
