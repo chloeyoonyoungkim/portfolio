@@ -406,6 +406,25 @@
   html body h2{color:#1f1f1f !important;}
   html body b,html body strong{font-weight:500 !important;}
   footer a[href*="index.html"]{display:none !important;}
+
+  /* research 3 columns (2026-11-29) */
+  html body .research-grid{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px !important;align-items:stretch !important;}
+  html body .research-col{display:contents !important;}
+  html body .research-col > .rcard{margin:0 !important;}
+  html body .rcard{padding:18px !important;}
+  html body .rcard img{width:100%;height:auto;}
+  html body .rcard .doc-therapist-grid{grid-template-columns:1fr !important;gap:10px !important;}
+  @media(max-width:860px){html body .research-grid{grid-template-columns:1fr;}}
+
+  /* insights carousel, 3 visible (2026-11-29) */
+  .ig-nav{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:0 0 14px;}
+  .ig-count{font-size:12px;color:#7e7e7e;letter-spacing:.04em;margin-right:6px;}
+  .ig-count b{color:#222;font-weight:500;}
+  html body .insight-grid{display:flex !important;flex-wrap:nowrap !important;justify-content:flex-start !important;gap:12px !important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;outline:none;grid-template-columns:none !important;}
+  .insight-grid::-webkit-scrollbar{display:none;}
+  html body .insight-grid .row2{display:contents !important;}
+  html body .insight-grid .insight-card{flex:0 0 calc((100% - 24px) / 3) !important;max-width:none !important;width:auto !important;margin:0 !important;scroll-snap-align:start;box-sizing:border-box;}
+  @media(max-width:860px){html body .insight-grid .insight-card{flex-basis:85% !important;}}
 </style>
 </head>
 <body>
@@ -549,7 +568,12 @@ Service Define : user scenario, storyboard, IA</p>
     <div class="wrap">
       <div class="label">KEY INSIGHTS</div>
       <h2 class="h2">Caregivers need an easier way to capture, share, and communicate a child&rsquo;s behavioral progress.</h2>
-      <div class="insight-grid">
+      <div class="ig-nav">
+        <span class="ig-count"><b>1&ndash;3</b> / 5</span>
+        <button class="sc-btn ig-prev" type="button" aria-label="Previous">&larr;</button>
+        <button class="sc-btn ig-next" type="button" aria-label="Next">&rarr;</button>
+      </div>
+      <div class="insight-grid" tabindex="0" aria-roledescription="carousel">
         <div class="insight-card">
           <h4>Guardians&rsquo; parenting styles and emotional states affect their records</h4>
           <div class="q">&ldquo;When a behavioral issue happens, I&rsquo;m too busy handling the situation, removing dangerous objects or calming them down&hellip;&rdquo;<br>&mdash; Caregiver C</div>
@@ -764,6 +788,20 @@ Service Define : user scenario, storyboard, IA</p>
   t.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
   t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1);} if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1);}});
   upd();
+})();
+</script>
+<script>
+(function(){
+  const t=document.querySelector('.insight-grid'); if(!t) return;
+  const cards=[...t.querySelectorAll('.insight-card')], n=cards.length, cnt=document.querySelector('.ig-count b');
+  const step=()=>cards[0].offsetWidth+12;
+  const vis=()=>Math.max(1,Math.round(t.clientWidth/step()));
+  const idx=()=>Math.round(t.scrollLeft/step());
+  const max=()=>Math.max(0,n-vis());
+  const go=i=>{const m=max(); if(i>m) i=0; if(i<0) i=m; t.scrollTo({left:i*step(),behavior:'smooth'});};
+  const upd=()=>{const i=idx(),v=vis(); cnt.innerHTML=(i+1)+(v>1?'&ndash;'+Math.min(n,i+v):'');};
+  document.querySelector('.ig-prev').onclick=()=>go(idx()-1); document.querySelector('.ig-next').onclick=()=>go(idx()+1);
+  t.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true}); window.addEventListener('resize',upd); upd();
 })();
 </script>
 </body>
