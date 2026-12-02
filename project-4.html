@@ -10,7 +10,7 @@
 </script>
 
 <meta charset="UTF-8">
-<title>KongDoc - Diary App for Children with ASD</title>
+<title>KongDoc – Behavior Diary for Children with Autism</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <style>
@@ -610,6 +610,66 @@
   .ut-stack{display:flex;flex-direction:column;gap:16px;}
   html body .ut-grid .ut-img img{border-radius:6px;}
   @media(max-width:860px){html body .ut-grid{grid-template-columns:1fr !important;}}
+
+  /* target box responsive fix (2026-12-02) */
+  html body .target-box{width:auto !important;max-width:100% !important;}
+  html body .target-flex{display:flex !important;flex-wrap:nowrap;}
+  html body .target-flex img{flex:0 1 440px !important;width:auto !important;min-width:0 !important;max-width:440px !important;height:auto;}
+  html body .target-flex .side-text{flex:1 1 200px !important;max-width:260px !important;min-width:0;}
+  @media(max-width:900px){html body .target-flex{flex-direction:column !important;}html body .target-flex img{max-width:100% !important;flex-basis:auto !important;}html body .target-flex .side-text{max-width:none !important;}}
+
+  /* research cards simplified hierarchy (2026-12-02) */
+  html body .rg2{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px !important;align-items:stretch !important;}
+  html body .rc2{background:#e9ecf4 !important;border-radius:10px !important;padding:18px !important;display:flex;flex-direction:column;}
+  .rc-label{font-size:10.4px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#7e7e7e;margin-bottom:8px;}
+  html body .rc-title{font-size:13px !important;font-weight:500 !important;color:#1f1f1f !important;letter-spacing:-0.2px !important;line-height:1.4 !important;margin:0 0 6px !important;}
+  html body .rc2 p.rc-desc{font-size:12px !important;color:#7e7e7e !important;line-height:1.4 !important;margin:0 !important;letter-spacing:-0.2px !important;}
+  .rc-meta{margin:0;display:flex;flex-direction:column;gap:4px;}
+  .rc-meta > div{display:grid;grid-template-columns:72px 1fr;gap:8px;font-size:12px;line-height:1.4;letter-spacing:-0.2px;}
+  .rc-meta dt{color:#7e7e7e;margin:0;} .rc-meta dd{color:#3a3a3a;margin:0;}
+  .rc-media{margin-top:14px;}
+  html body .rc2 .rc-media img{width:100% !important;height:auto;display:block;margin:0 !important;border-radius:6px;}
+  html body .rc2 p.rc-insight{margin:auto 0 0 !important;padding:12px 0 0 12px !important;border-left:2px solid #334fff;font-size:12px !important;line-height:1.4 !important;color:#1f1f1f !important;font-weight:400 !important;letter-spacing:-0.2px !important;position:relative;}
+  html body .rc2 .rc-media + p.rc-insight{margin-top:14px !important;}
+  html body .rc2 p.rc-insight{padding:0 0 0 10px !important;margin-top:auto !important;}
+  html body .rc2 .rc-meta + p.rc-insight{margin-top:14px !important;}
+  @media(max-width:860px){html body .rg2{grid-template-columns:1fr;}}
+  html body .rc2 .rc-media.rc-diagram img{width:80% !important;margin:0 auto !important;}
+  html body .research-grid .rcard.rc2 p.rc-insight{color:#1f1f1f !important;}
+  html body .research-grid .rcard.rc2 .rc-meta dd{color:#3a3a3a !important;}
+
+  /* research: 1 left tall, 2/3 stacked right (2026-12-02) */
+  html body .rg2{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-template-rows:auto auto;}
+  html body .rg2 > .rc2:first-child{grid-row:1 / span 2;}
+  html body .rg2 > .rc2:first-child .rc-media{margin-top:auto !important;padding-top:16px;}
+  @media(max-width:860px){html body .rg2{grid-template-columns:1fr !important;}html body .rg2 > .rc2:first-child{grid-row:auto;}}
+  html body .rg2 > .rc2:first-child .rc-media{width:58%;margin-left:auto !important;margin-right:auto !important;}
+  html body .rg2 > .rc2 + .rc2 p.rc-insight{margin-top:14px !important;}
+  html body .rg2{align-items:start !important;}
+  html body .rg2 > .rc2:first-child{align-self:stretch;}
+  html body .rg2 > .rc2:not(:first-child){align-self:stretch;}
+  html body .rg2{grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr) !important;}
+  html body .rg2 > .rc2:first-child .rc-media{width:72%;}
+  @media(max-width:860px){html body .rg2{grid-template-columns:1fr !important;}}
+
+  /* insights: no carousel, 3+2 grid (2026-12-02) */
+  html body .insight-grid{display:grid !important;grid-template-columns:repeat(6,minmax(0,1fr)) !important;gap:12px !important;overflow:visible !important;scroll-snap-type:none !important;margin-top:16px !important;}
+  html body .insight-grid .insight-card{grid-column:span 2;flex:none !important;}
+  html body .insight-grid .insight-card:nth-child(n+4){grid-column:span 3;}
+  @media(max-width:860px){html body .insight-grid{grid-template-columns:1fr !important;}html body .insight-grid .insight-card,html body .insight-grid .insight-card:nth-child(n+4){grid-column:auto;}}
+  html body .insight-grid .row2 > .insight-card{grid-column:span 3 !important;}
+  @media(max-width:860px){html body .insight-grid .row2 > .insight-card{grid-column:auto !important;}}
+  html body .insight-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
+  html body .insight-grid .insight-card,html body .insight-grid .row2 > .insight-card,html body .insight-grid .insight-card:nth-child(n+4){grid-column:auto !important;}
+  /* row2 centered, same width (2026-12-02) */
+  html body .insight-grid{grid-template-columns:repeat(6,minmax(0,1fr)) !important;}
+  html body .insight-grid .insight-card{grid-column:span 2 !important;}
+  html body .insight-grid .row2 > .insight-card:first-child{grid-column:2 / span 2 !important;}
+  html body .insight-grid .row2 > .insight-card:last-child{grid-column:4 / span 2 !important;}
+  @media(max-width:860px){html body .insight-grid{grid-template-columns:1fr !important;}html body .insight-grid .insight-card,html body .insight-grid .row2 > .insight-card:first-child,html body .insight-grid .row2 > .insight-card:last-child{grid-column:auto !important;}}
+
+  /* hero area white (2026-12-02) */
+  html body section.hero-info,html body section.hero-info.hero-head,html body .hero-visual{background:#fff !important;}
 </style>
 </head>
 <body>
@@ -628,8 +688,8 @@
   <section class="bg-page hero-info hero-head">
     <div class="wrap">
       <div class="label kicker">HEALTHCARE &nbsp;&middot;&nbsp; 2019 - 2021</div>
-      <h1 class="h1">KongDoc - Diary App for Children with ASD</h1>
-      <p class="subtitle">How can children with ASD receive accurate and continuous care over time?</p>
+      <h1 class="h1">KongDoc – Behavior Diary for Children with Autism</h1>
+      <p class="subtitle">Helping caregivers track behavior so children with autism spectrum disorder (ASD) receive accurate, continuous care.</p>
     </div>
   </section>
 
@@ -714,35 +774,32 @@ Data Modeling : Affinity Mapping, Personas
 Service Concept : Brainstorming
 Service Define : user scenario, storyboard, IA</p>
 
-      <div class="research-grid">
-        <div class="rcard tall">
-          <div class="badge">Stakeholder Definition</div>
-          <p>Rather than treating caregivers as isolated users, we mapped the full ecosystem surrounding a child&rsquo;s care to understand where behavioral data breaks down across institutions, roles, and responsibilities</p>
-          <img src="kongdoc_assets/stakeholder_diagram.png" alt="Stakeholder ecosystem diagram">
+      <div class="research-grid rg2">
+        <div class="rcard rc2">
+          <div class="rc-label">Stakeholder Definition</div>
+          <h5 class="rc-title">Mapping the care ecosystem</h5>
+          <p class="rc-desc">We mapped everyone around a child&rsquo;s care to see where behavioral data breaks down across institutions and roles.</p>
+          <div class="rc-media rc-diagram"><img src="kongdoc_assets/stakeholder_diagram.png" alt="Stakeholder ecosystem diagram" style="width:100% !important;max-width:100% !important;margin:0 !important;"></div>
         </div>
-        <div class="research-col">
-        <div class="rcard">
-          <div class="badge">In-Depth Interviews</div>
-          <p>To understand the needs of caregivers more deeply, we conducted 1:1 interviews with parents of children with ASD.</p>
-          <p class="meta-line"><b>Participants:</b> 6 parents of children with developmental disabilities<br>Age of children: 3&ndash;5 (infancy) and 6&ndash;12 (childhood)</p>
-          <p class="meta-line"><b>Method:</b> One-on-one in-depth interviews, 35 minutes per session</p>
-          <img src="kongdoc_assets/interview_photos.png" alt="Interview process photos">
-          <p class="quote">These interviews helped us see caregiving as an ongoing negotiation between emotional labor and time pressure.</p>
+        <div class="rcard rc2">
+          <div class="rc-label">In-Depth Interviews</div>
+          <h5 class="rc-title">6 parents of children with ASD</h5>
+          <dl class="rc-meta">
+            <div><dt>Children</dt><dd>Ages 3&ndash;5 and 6&ndash;12</dd></div>
+            <div><dt>Method</dt><dd>1:1 interviews, 35 min each</dd></div>
+          </dl>
+          <div class="rc-media"><img src="kongdoc_assets/interview_photos.png" alt="Interview process photos"></div>
+          <p class="rc-insight">Caregiving is an ongoing negotiation between emotional labor and time pressure.</p>
         </div>
-        <div class="rcard">
-          <div class="badge">Professional Research</div>
-          <div class="doc-therapist-grid">
-            <div>
-              <h5>&#129490; Doctor Interviews</h5>
-              <p>Participants: 2 child psychiatrists/<br>One-on-one interviews</p>
-            </div>
-            <div>
-              <h5>&#129497; Therapist Interviews</h5>
-              <p>Participants: 4 developmental therapists (2 speech-language therapists, 2 occupational therapists)</p>
-            </div>
-          </div>
-          <p class="quote">Speaking with clinicians and therapists clarified a critical gap: while professionals value longitudinal behavioral patterns, the data they receive is often episodic, inconsistent, and shaped by caregiver stress rather than clinical relevance.</p>
-        </div>
+        <div class="rcard rc2">
+          <div class="rc-label">Professional Research</div>
+          <h5 class="rc-title">6 clinicians and therapists</h5>
+          <dl class="rc-meta">
+            <div><dt>Doctors</dt><dd>2 child psychiatrists</dd></div>
+            <div><dt>Therapists</dt><dd>2 speech-language, 2 occupational</dd></div>
+            <div><dt>Method</dt><dd>1:1 interviews</dd></div>
+          </dl>
+          <p class="rc-insight">Professionals need longitudinal patterns, but the data they receive is episodic and shaped by caregiver stress.</p>
         </div>
       </div>
     </div>
@@ -753,11 +810,7 @@ Service Define : user scenario, storyboard, IA</p>
     <div class="wrap">
       <div class="label">KEY INSIGHTS &amp; FEATURE DEFINITIONS</div>
       <h2 class="h2">Caregivers need an easier way to capture, share, and communicate a child&rsquo;s behavioral progress.</h2>
-      <div class="ig-nav">
-        <span class="ig-count"><b>1&ndash;3</b> / 5</span>
-        <button class="sc-btn ig-prev" type="button" aria-label="Previous">&larr;</button>
-        <button class="sc-btn ig-next" type="button" aria-label="Next">&rarr;</button>
-      </div>
+      
       <div class="insight-grid" tabindex="0" aria-roledescription="carousel">
         <div class="insight-card">
           <h4>Guardians&rsquo; parenting styles and emotional states affect their records</h4>
@@ -800,32 +853,6 @@ Service Define : user scenario, storyboard, IA</p>
           <h4>Visualized reports for clinical communication</h4>
           <p>Provide summarized, visual reports highlighting only the most relevant data for clinical use. This helps caregivers quickly and clearly communicate during short medical appointments.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- UX WRITING -->
-  <section class="bg-uxwriting section-pad reveal">
-    <div class="wrap">
-      <div class="label">UX WRITING</div>
-      <h2 class="h2">I defined writing principles to provide emotional warmth and reduce the burden of documentation.</h2>
-      <div class="ux-grid2">
-      <div class="ux-block">
-        <h4>Warm encouragement for emotionally burdened users</h4>
-        <p>Parents of children with developmental disabilities experience the highest levels of stress among caregivers of children with illnesses or disabilities. I recognized that warm, encouraging communication is a crucial element in supporting consistent and sustainable record-keeping.</p>
-        <div>
-          <span class="bubble purple">&ldquo;You&rsquo;re already a wonderful mom, just by being present.&rdquo;</span><br>
-          <span class="bubble purple">&ldquo;Well done! You&rsquo;ve finished all your logs for the week.&rdquo;</span>
-        </div>
-      </div>
-      <div class="ux-block">
-        <h4>Ask questions like a kind, smart doctor</h4>
-        <p>We designed our prompts to be simple and intentional&mdash;like a friendly doctor asking just the right questions&mdash;so that caregivers could feel guided, not overwhelmed.</p>
-        <div>
-          <span class="bubble blue">"How did those responses from others make you feel?"</span><br>
-          <span class="bubble blue">"Do these symptoms or behaviors occur repeatedly?"</span>
-        </div>
-      </div>
       </div>
     </div>
   </section>
@@ -960,7 +987,7 @@ Service Define : user scenario, storyboard, IA</p>
 
 <script>
 (function(){
-  const t=document.querySelector('.insight-grid'); if(!t) return;
+  const t=document.querySelector('.insight-grid'); if(!t||!document.querySelector('.ig-count')) return;
   const cards=[...t.querySelectorAll('.insight-card')], n=cards.length, cnt=document.querySelector('.ig-count b');
   const step=()=>cards[0].offsetWidth+12;
   const vis=()=>Math.max(1,Math.round(t.clientWidth/step()));
